@@ -10,6 +10,7 @@
  */
 import React, { useCallback, useEffect, useRef } from 'react';
 import { X } from 'lucide-react';
+import { getLenis } from '../../lib/motion';
 import '../../styles/detail-sheet.css';
 
 type Props = {
@@ -36,9 +37,11 @@ const DetailSheet: React.FC<Props> = ({ open, onClose, kicker, title, children }
     restoreTo.current = document.activeElement as HTMLElement;
     closeRef.current?.focus();
     document.body.style.overflow = 'hidden';
+    getLenis()?.stop();
     document.addEventListener('keydown', handleKey);
     return () => {
       document.body.style.overflow = '';
+      getLenis()?.start();
       document.removeEventListener('keydown', handleKey);
       restoreTo.current?.focus();
     };
@@ -53,7 +56,7 @@ const DetailSheet: React.FC<Props> = ({ open, onClose, kicker, title, children }
       aria-label={title}
     >
       <button className="vn-sheet__veil" type="button" aria-label="Close" onClick={onClose} tabIndex={open ? 0 : -1} />
-      <div className="vn-sheet__panel">
+      <div className="vn-sheet__panel" data-lenis-prevent>
         <div className="vn-sheet__head">
           <div>
             <p className="vn-eyebrow">{kicker}</p>

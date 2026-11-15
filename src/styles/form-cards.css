@@ -1,0 +1,320 @@
+/* ============================================================================
+   FORM CARDS — the method as four line drawings.
+
+   Single-weight strokes, round caps, on a faint grid. Lines draw on once when
+   the section arrives; after that each card loops ONE small movement, and only
+   while the section is on screen (data-live). Warm light appears only in the
+   Maintain card.
+   ========================================================================= */
+
+.vn-fc__head {
+  max-width: 46rem;
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.vn-fc__head h2 {
+  margin: 0.6rem 0 0;
+  /* the hero CTA scrolls here; clear the fixed header */
+  scroll-margin-top: calc(var(--vn-nav-h) + 4.5rem);
+  font-size: clamp(1.9rem, 3.4vw, 3rem);
+  font-weight: 300;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.vn-fc__head h2 span {
+  color: var(--vn-muted);
+}
+
+.vn-fc__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.vn-fc__card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--vn-line);
+  border-radius: 18px;
+  background: rgba(var(--vn-surface-rgb), 0.45);
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 320ms cubic-bezier(0.22, 1, 0.36, 1),
+              transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+              background-color 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.vn-fc__card:hover,
+.vn-fc__card:focus-visible {
+  border-color: rgba(var(--vn-accent-rgb), 0.6);
+  background: rgba(var(--vn-surface-rgb), 0.7);
+  transform: translateY(-3px);
+}
+
+/* the drawing sits on graph paper */
+.vn-fc__art {
+  aspect-ratio: 370 / 180;
+  border-bottom: 1px solid var(--vn-line);
+  background-image:
+    linear-gradient(rgba(var(--vn-ink-rgb), 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(var(--vn-ink-rgb), 0.05) 1px, transparent 1px);
+  background-size: 20px 20px;
+  background-position: -1px -1px;
+}
+
+.vn-fc__art svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.vn-fc__foot {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 1.15rem 1.2rem 1.35rem;
+}
+
+.vn-fc__meta {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0;
+  color: var(--vn-muted);
+  font-family: var(--vn-font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.vn-fc__meta span {
+  display: inline-grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  border: 1px solid var(--vn-line);
+  border-radius: 6px;
+  color: var(--vn-ink);
+}
+
+.vn-fc__card.is-hold .vn-fc__meta span {
+  border-color: rgba(var(--vn-gold-rgb), 0.6);
+  color: var(--vn-gold);
+}
+
+.vn-fc__foot h3 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 300;
+  letter-spacing: -0.01em;
+}
+
+.vn-fc__foot h3 svg {
+  color: var(--vn-teal);
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.vn-fc__card:hover h3 svg {
+  transform: translate(3px, -3px);
+}
+
+.vn-fc__text {
+  margin: 0;
+  color: var(--vn-muted);
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+/* ---------------------------------------------------------------------------
+   THE LINES
+   ------------------------------------------------------------------------ */
+.vn-fc__ln {
+  fill: none;
+  stroke: rgba(var(--vn-ink-rgb), 0.72);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 1.4s cubic-bezier(0.65, 0, 0.35, 1);
+  transition-delay: calc(var(--i, 0) * 110ms + 150ms);
+}
+
+.vn-fc[data-on] .vn-fc__ln {
+  stroke-dashoffset: 0;
+}
+
+.vn-fc__ln.is-card,
+.vn-fc__ln.is-glass {
+  fill: rgba(var(--vn-paper-rgb), 0.55);
+}
+
+.vn-fc__ln.is-wire {
+  stroke: rgba(var(--vn-accent-rgb), 0.8);
+}
+
+.vn-fc__ln.is-chip {
+  stroke-width: 6;
+  stroke: rgba(var(--vn-ink-rgb), 0.18);
+}
+
+.vn-fc__ln.is-hot {
+  stroke: var(--vn-teal);
+}
+
+.vn-fc__find {
+  stroke: var(--vn-teal);
+  stroke-width: 2;
+}
+
+.vn-fc__tag {
+  fill: rgba(var(--vn-ink-rgb), 0.8);
+  font-family: var(--vn-font-mono);
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-anchor: middle;
+}
+
+.vn-fc__tag.is-left {
+  text-anchor: start;
+  fill: var(--vn-muted);
+  font-size: 10.5px;
+}
+
+/* Maintain — the only warm light */
+.vn-fc__ln.is-sun {
+  stroke: var(--vn-gold);
+}
+
+.vn-fc__ln.is-horizon {
+  stroke: rgba(var(--vn-gold-rgb), 0.55);
+}
+
+.vn-fc__beat {
+  stroke: var(--vn-gold-lit);
+}
+
+/* ---------------------------------------------------------------------------
+   THE LOOPS — one movement per card, only while on screen
+   ------------------------------------------------------------------------ */
+.vn-fc__lens,
+.vn-fc__ship,
+.vn-fc__tick,
+.vn-fc__pulse,
+.vn-fc__ln.is-rays {
+  animation-play-state: paused;
+}
+
+.vn-fc[data-live] .vn-fc__lens,
+.vn-fc[data-live] .vn-fc__ship,
+.vn-fc[data-live] .vn-fc__pulse,
+.vn-fc[data-live] .vn-fc__ln.is-rays {
+  animation-play-state: running;
+}
+
+/* Frame — the lens reads down the page and settles on the line that matters */
+.vn-fc__lens {
+  animation: vnFcRead 7s cubic-bezier(0.65, 0, 0.35, 1) 2.2s infinite;
+}
+
+@keyframes vnFcRead {
+  0%, 100% { transform: translate(0, -34px); }
+  35%      { transform: translate(-60px, 0); }
+  55%, 80% { transform: translate(0, 0); }
+}
+
+/* Orchestrate — signals travel between the three systems */
+.vn-fc__pulse {
+  fill: var(--vn-teal);
+  offset-distance: 0%;
+  opacity: 0;
+  animation: vnFcTravel 4.2s cubic-bezier(0.65, 0, 0.35, 1) 2.2s infinite;
+}
+
+.vn-fc__pulse.is-late  { animation-delay: 3.6s; }
+.vn-fc__pulse.is-later { animation-delay: 5s; }
+
+@keyframes vnFcTravel {
+  0%   { offset-distance: 0%; opacity: 0; }
+  10%  { opacity: 1; }
+  60%  { offset-distance: 100%; opacity: 1; }
+  70%, 100% { offset-distance: 100%; opacity: 0; }
+}
+
+/* Realize — one item moves from backlog to live, and is ticked */
+.vn-fc__ship {
+  animation: vnFcShip 6s cubic-bezier(0.65, 0, 0.35, 1) 2.4s infinite;
+}
+
+@keyframes vnFcShip {
+  0%, 15%   { transform: translate(0, 0); opacity: 1; }
+  45%, 80%  { transform: translate(130px, 48px); opacity: 1; }
+  92%       { transform: translate(130px, 48px); opacity: 0; }
+  93%       { transform: translate(0, 0); opacity: 0; }
+  100%      { transform: translate(0, 0); opacity: 1; }
+}
+
+.vn-fc__tick {
+  stroke: var(--vn-teal);
+  stroke-width: 2;
+}
+
+/* Maintain — the pulse keeps running, the light keeps breathing */
+.vn-fc[data-on] .vn-fc__beat {
+  stroke-dasharray: 0.16 0.84;
+  animation: vnFcBeat 3.6s linear 2.6s infinite;
+  animation-play-state: paused;
+}
+
+.vn-fc[data-live] .vn-fc__beat {
+  animation-play-state: running;
+}
+
+@keyframes vnFcBeat {
+  from { stroke-dashoffset: 1; }
+  to   { stroke-dashoffset: 0; }
+}
+
+.vn-fc__ln.is-rays {
+  animation: vnFcRays 4s ease-in-out 2.4s infinite;
+}
+
+@keyframes vnFcRays {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.35; }
+}
+
+/* ---------------------------------------------------------------------------
+   LAYOUT
+   ------------------------------------------------------------------------ */
+@media (max-width: 1080px) {
+  .vn-fc__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 620px) {
+  .vn-fc__grid { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vn-fc__ln { stroke-dashoffset: 0; transition: none; }
+  .vn-fc__lens,
+  .vn-fc__ship,
+  .vn-fc__pulse,
+  .vn-fc__ln.is-rays,
+  .vn-fc[data-on] .vn-fc__beat { animation: none; }
+  .vn-fc[data-on] .vn-fc__beat { stroke-dasharray: none; }
+  .vn-fc__pulse { opacity: 0; }
+}
+
+/* the pulse's track: faint, so the moving beat has a line to run along */
+.vn-fc__ln.is-track {
+  stroke: rgba(var(--vn-gold-rgb), 0.22);
+}

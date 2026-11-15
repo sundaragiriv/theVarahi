@@ -5,7 +5,7 @@ export const pillars = {
     key: 'sap',
     label: 'SAP',
     layer: 'The Platform Layer',
-    path: '/sap',
+    path: '/sap-practice',
     eyebrow: 'Platform layer',
     headline:
       'Deep S/4HANA, Service Cloud, and Field Service Management work — clean architecture, ruthless integration discipline, real handover.',
@@ -42,7 +42,7 @@ export const pillars = {
     key: 'ai',
     label: 'AI',
     layer: 'The Cognition Layer',
-    path: '/ai',
+    path: '/sap-ai',
     eyebrow: 'Cognition layer',
     headline:
       'We embed AI where it pays back — dispatch, triage, knowledge, technician copilots, demand sensing. Not generic chatbots.',
@@ -78,7 +78,7 @@ export const pillars = {
     key: 'cx',
     label: 'CX',
     layer: 'The Human Layer',
-    path: '/cx',
+    path: '/sap-practice#cx',
     eyebrow: 'Human layer',
     headline:
       'Service journeys designed before the system is configured. We map what the customer feels and shape the platform to match.',
@@ -108,13 +108,109 @@ export const pillars = {
   },
 } as const;
 
+/**
+ * The decisions a buyer is actually stuck on when they land on a layer page.
+ *
+ * A pillar page used to open with an inventory of modules. Nobody arrives at
+ * /sap shopping for a module list — they arrive stuck on a specific decision.
+ * So the decision leads, we take a position on it, and where we have already
+ * argued that position at length the row links to the piece.
+ *
+ * Every stance here is drawn from published Varahi writing in src/content/.
+ * Nothing is asserted that is not argued somewhere.
+ */
+export type PillarDecision = {
+  q: string;
+  stance: string;
+  /** slug in src/content/insights, when we have argued this at length */
+  reads?: string;
+};
+
+export const pillarDecisions: Record<PillarKey, PillarDecision[]> = {
+  sap: [
+    {
+      q: 'Clean core, or extended core?',
+      stance:
+        'This is not an architecture purity argument, it is an AI economics one. Where behaviour lives in customised transactions, every AI workflow becomes a custom integration project and no agent can reason reliably about process state.',
+      reads: 's4-clean-core-ai-readiness',
+    },
+    {
+      q: 'Is this a migration, or a platform reset?',
+      stance:
+        'RISE makes the schedule easy to agree and the seven real decisions easy to defer. Defer them and your system integrator makes them for you — usually in whatever way keeps the programme on date.',
+      reads: 's4hana-rise-migration-decisions',
+    },
+    {
+      q: 'What stays in SAP, and what moves to best-of-breed?',
+      stance:
+        'Decided early it buys you options. Decided under go-live pressure it becomes whatever is quickest to configure, and the seams between the pieces quietly become your problem.',
+      reads: 's4hana-rise-migration-decisions',
+    },
+    {
+      q: 'Who owns the estate the day after go-live?',
+      stance:
+        'If the answer is still the integrator, you did not buy a platform. You rented one. This is the decision the whole handover rests on and it is usually made last.',
+    },
+  ],
+  ai: [
+    {
+      q: 'Why did the pilot never reach production?',
+      stance:
+        'It is rarely model quality. It is the handoff — the boundary where an agent passes work, context or authority to another system, a human or another agent, and nobody designed that boundary.',
+      reads: 'agentic-ai-handoff-problem',
+    },
+    {
+      q: 'Do you have an AI plan, or an AI pilot?',
+      stance:
+        'A pilot proves a model can do something. A plan says which layer of the estate AI belongs to, what it runs on, and who is accountable when it is wrong.',
+      reads: 'sap-needs-an-ai-plan',
+    },
+    {
+      q: 'Who approves what the agent is allowed to do?',
+      stance:
+        'Governance is usually treated as the thing that slows AI down. Designed properly it is the thing that lets you ship at all, because nobody signs off on an autonomous action with no authorisation boundary.',
+      reads: 'agent-governance-for-enterprises',
+    },
+    {
+      q: 'How do you compare models without running on a demo?',
+      stance:
+        'Reliability, controllability and operating cost on your master data — not benchmark scores and not vendor demos.',
+      reads: 'core-ai-evaluation-playbook',
+    },
+  ],
+  cx: [
+    {
+      q: 'Why will the technicians not use it?',
+      stance:
+        'The experience problem in industrial service is not customer-facing. It is the gap between what a field engineer already knows about a fault and what their tools can show, record or act on.',
+      reads: 'industrial-field-service-cx-gap',
+    },
+    {
+      q: 'Why is quote-to-order still measured in days?',
+      stance:
+        'Usually because pricing, configuration and approval live in three systems that reconcile overnight. Pull contract pricing to the point of sale and the cycle collapses.',
+    },
+    {
+      q: 'Can you price a repair at the point of dispatch?',
+      stance:
+        'Warranty, non-warranty, in-house and field calls each carry different margin. If that is decided after the visit, the margin is already gone.',
+    },
+    {
+      q: 'Do finance and field service agree on the numbers?',
+      stance:
+        'When they are misaligned at the data layer, no reporting stack fixes the decision latency. Data contracts come before dashboards.',
+      reads: 'sap-service-ops-data-contracts',
+    },
+  ],
+};
+
 export const pillarOrder: PillarKey[] = ['sap', 'ai', 'cx'];
 
 /** The four production principles that govern the Cognition (AI) layer. */
 export const aiPrinciples = [
   { title: 'Enterprise data, not internet data', text: 'Models run on your master data and estate, not the open web.' },
   { title: 'Authorisation propagates', text: 'An agent can only ever see and do what the person behind it may.' },
-  { title: 'Observability, day one', text: 'Every action is logged, traceable, and replayable from the first release.' },
+  { title: 'Observability, day one', text: 'Every action is logged, traceable, and auditable from the first release.' },
   { title: 'Human-in-the-loop where it matters', text: 'People approve the decisions that carry real-world consequences.' },
 ];
 
@@ -122,19 +218,19 @@ export const entryPoints = [
   {
     prompt: 'I need to modernize the SAP estate.',
     response: 'Start with SAP.',
-    path: '/sap',
+    path: '/sap-practice',
     detail: 'S/4HANA, Service Cloud, FSM, BTP, CPI, and Joule — clean architecture and real handover.',
   },
   {
     prompt: 'I need AI that actually ships.',
     response: 'Start with AI.',
-    path: '/ai',
+    path: '/sap-ai',
     detail: 'Dispatch, triage, knowledge, and copilots on real enterprise data — governed, observable, in production.',
   },
   {
     prompt: 'The customer experience is the problem.',
     response: 'Start with CX.',
-    path: '/cx',
+    path: '/sap-practice#cx',
     detail: 'Service journeys, omnichannel design, case-to-resolution, and adoption — designed before the system is configured.',
   },
   {
@@ -172,8 +268,8 @@ export const methodSteps = [
     letter: 'O',
     label: 'Orchestrate',
     meta: 'working software in 30 days',
-    text: 'We design the smallest defensible answer and stand it up fast — AI tested against your real master data, not a slideware demo.',
-    gets: 'A working prototype and a de-risked plan, with the hard questions surfaced before any committee asks them.',
+    text: 'We design the smallest defensible answer and wire SAP, AI and CX into it — tested against your real master data, not a slideware demo.',
+    gets: 'Working software built to ship, and a de-risked plan — the hard questions surfaced before any committee asks them.',
     risk: 'Skip it and the risk surfaces in production, where it costs the most to fix.',
   },
   {
@@ -188,7 +284,7 @@ export const methodSteps = [
     letter: 'M',
     label: 'Maintain',
     meta: 'hypercare → evolution',
-    text: 'Hypercare into managed evolution. We stay long enough to be sure it sticks.',
+    text: 'Hypercare, then a managed handover: we run it alongside your team until they run it without us.',
     gets: 'A platform that is genuinely yours — handed over only when it truly is.',
     risk: 'Hand off too early and the value erodes the day the team walks.',
   },
@@ -211,7 +307,7 @@ export const thesis = [
   "We're senior, deliberately small, and we work with operators who measure us in dispatched jobs, resolved cases, and customer return rates — not slide counts.",
 ];
 
-export const locations = ['Raleigh', 'India', 'Canada'];
+export const locations = ['Cary', 'India', 'Canada'];
 
 /**
  * Leadership. Varahi is a women-owned practice — Poornima Sundaragiri is Founder & Owner.
@@ -231,7 +327,7 @@ export const principal = {
   initials: 'VS',
   title: 'VP · SAP & AI Consulting',
   photo: '/logos/1772931170879.jpg',
-  bio: 'A strategic technology leader who has spent 23 years transforming enterprises at the seam where SAP, customer experience, and AI meet. Venkata pairs a VP’s command of the business case with a multi-application solution architect’s depth — S/4HANA, the SAP CX suite, BTP, and the integration fabric beneath them — and the conviction of a deeply integrated AI strategist who moves organizations past pilots into governed, production-grade intelligence. He owns both the strategy and the execution, having led programs for autonomous fleets, industrial robotics, heavy machinery, and regulated medical equipment while reporting into C-level leadership. Leader, architect, and strategist in one — the person enterprises call when SAP, AI, and CX all have to land at once.',
+  bio: 'A strategic technology leader who has spent 23 years transforming enterprises at the seam where SAP, customer experience, and AI meet. Venkata pairs a VP’s command of the business case with a multi-application solution architect’s depth — S/4HANA, the SAP CX suite, BTP, and the integration fabric beneath them — and the conviction of a deeply integrated AI strategist who moves organizations past pilots into governed, production-grade intelligence. He owns both the strategy and the execution, having led programs for autonomous fleets, industrial robotics, forest products, and regulated medical equipment while reporting into C-level leadership. He holds a Post Graduate Diploma in AI and Machine Learning from Texas A&M University, and embeds it directly into SAP landscapes — predictive maintenance off machine telemetry, generative and agentic AI in service and CX, and AI-accelerated delivery on SAP Joule and SAP AI Core on BTP. Leader, architect, and strategist in one — the person enterprises call when SAP, AI, and CX all have to land at once.',
 };
 
 /** Practice-capability markers — company voice, grounded in real delivery. */
@@ -242,14 +338,16 @@ export const stats = [
   { value: '8+', label: 'Industries served' },
 ];
 
-/** Enterprises the founder has architected for, across 23 years. */
+/** Enterprises architected for across 23 years — as Focal IT until 2025,
+    as Varahi Group since. Every name here is a real engagement. */
 export const marqueeClients = [
+  // Delivered under the Varahi name (2025-)
   'Zoox / Amazon',
+  'Sciens',
+  // Delivered as Focal IT (2009-2025)
   'Yaskawa',
   'Weyerhaeuser',
   'Carestream',
-  'Caterpillar',
-  'Komatsu',
   'Carlisle',
   'LB Foster',
   'Costco',

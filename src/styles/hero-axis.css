@@ -5,8 +5,9 @@
    beside it, and the page does not scroll to make its case — the depth opens
    in a sheet.
 
-   Sequence on load: the figure draws, the claim rises line by line, then a
-   held pause, then the answer lands. Nothing repeats after that.
+   Sequence on load: the horizon draws and the light rises behind it, the
+   claim arrives word by word out of soft focus, a held pause, then the
+   answer lands. After that only the light breathes.
    ========================================================================= */
 
 .vn-axh {
@@ -16,6 +17,10 @@
   justify-content: center;
   min-height: 100svh;
   padding-top: var(--vn-nav-h);
+  /* When the stage is taller than the viewport, plain `center` overflows
+     upward and overflow:hidden clips the first line under the fixed header.
+     `safe` degrades to flex-start instead of clipping. */
+  justify-content: safe center;
   overflow: hidden;
   isolation: isolate;
 }
@@ -28,7 +33,7 @@
   align-items: center;
   width: min(var(--vn-max), calc(100% - 44px));
   margin: 0 auto;
-  padding-bottom: clamp(4rem, 9vh, 6.5rem);
+  padding-bottom: clamp(6rem, 12vh, 8.5rem);
   text-align: center;
 }
 
@@ -39,9 +44,9 @@
   margin: 0 0 clamp(1.2rem, 3vh, 2rem);
   color: var(--vn-muted);
   font-family: var(--vn-font-mono);
-  font-size: 0.76rem;
+  font-size: 0.61rem;
   font-weight: 500;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 
@@ -58,28 +63,104 @@
    ------------------------------------------------------------------------ */
 .vn-axh__claim {
   margin: 0;
-  max-width: 17ch;
-  font-size: clamp(2.15rem, 4.7vw, 4.4rem);
-  font-weight: var(--vn-display-weight);
-  line-height: 0.98;
-  letter-spacing: -0.032em;
+  max-width: none;
+  /* Two lines, each held whole on wide screens. Larger than before: the claim
+     is the page. */
+  font-size: clamp(2.2rem, 5.4vw, 5.2rem);
+  font-weight: 200;
+  line-height: 1.04;
+  letter-spacing: -0.026em;
 }
 
 .vn-axh__line {
   display: block;
-  overflow: hidden;
   padding-bottom: 0.06em;
+  white-space: nowrap;
 }
 
-.vn-axh__line > span {
-  display: block;
-  transform: translateY(108%);
-  animation: vnAxhRise 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  animation-delay: var(--wait, 0s);
+/* Each word comes up out of soft focus, on its own beat — a title card,
+   not a slide-in. Nothing moves more than a few pixels. */
+.vn-axh__w {
+  display: inline-block;
+  opacity: 0;
+  filter: blur(12px);
+  transform: translateY(0.18em);
+  animation: vnAxhWord 1.3s cubic-bezier(0.22, 1, 0.36, 1) var(--wait, 0s) forwards;
 }
 
-@keyframes vnAxhRise {
-  to { transform: translateY(0); }
+/* turmeric — 10.3:1 on paper, and this is display size */
+.vn-axh__w.is-lit {
+  color: var(--vn-gold);
+}
+
+@keyframes vnAxhWord {
+  to { opacity: 1; filter: blur(0); transform: none; }
+}
+
+/* ---------------------------------------------------------------------------
+   THE SKY — one light, sitting low: blue-white, so the only warm thing on
+   the screen is the claim itself. It rises once, then only breathes.
+   Glow is decoration only: it sits under the buttons, never under text.
+   ------------------------------------------------------------------------ */
+.vn-axh__sky {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.vn-axh__horizon {
+  position: absolute;
+  left: 50%;
+  bottom: 13vh;
+  width: min(88vw, 1100px);
+  height: 1px;
+  background: linear-gradient(90deg,
+    transparent,
+    rgba(var(--vn-accent-rgb), 0.5) 22%,
+    var(--vn-deep) 50%,
+    rgba(var(--vn-accent-rgb), 0.5) 78%,
+    transparent);
+  transform: translateX(-50%) scaleX(0);
+  animation: vnAxhLine 2.4s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
+}
+
+.vn-axh__sun {
+  position: absolute;
+  left: 50%;
+  bottom: 13vh;
+  width: min(120vw, 1500px);
+  height: 62vh;
+  transform: translate(-50%, 50%) scale(0.6);
+  border-radius: 50%;
+  background:
+    radial-gradient(closest-side, rgba(var(--vn-ink-rgb), 0.32), rgba(var(--vn-accent-rgb), 0.45) 26%, rgba(var(--vn-accent-rgb), 0.12) 55%, transparent 78%);
+  opacity: 0;
+  animation:
+    vnAxhRiseSun 3.2s cubic-bezier(0.22, 1, 0.36, 1) 0.4s forwards,
+    vnAxhBreathe 11s ease-in-out 3.6s infinite;
+}
+
+/* below the horizon is ground: darker, so the light reads as sitting on it */
+.vn-axh__sky::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 13vh;
+  background: linear-gradient(to bottom, transparent, var(--vn-paper) 70%);
+}
+
+@keyframes vnAxhLine {
+  to { transform: translateX(-50%) scaleX(1); }
+}
+
+@keyframes vnAxhRiseSun {
+  to { opacity: 1; transform: translate(-50%, 50%) scale(1); }
+}
+
+@keyframes vnAxhBreathe {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.78; }
 }
 
 /* the answer — lands after a held beat, and it is the only blue on the screen */
@@ -87,26 +168,26 @@
   margin: clamp(0.9rem, 2.2vh, 1.5rem) 0 0;
   color: var(--vn-teal);
   font-family: var(--vn-font-display);
-  font-size: clamp(1.7rem, 3.4vw, 3rem);
-  font-weight: 400;
+  font-size: clamp(1.45rem, 2.5vw, 2.3rem);
+  font-weight: 300;
   letter-spacing: -0.02em;
   opacity: 0;
-  animation: vnAxhIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) 1.05s forwards;
+  animation: vnAxhIn 1.2s cubic-bezier(0.22, 1, 0.36, 1) var(--wait, 2s) forwards;
 }
 
 .vn-axh__support {
   max-width: 52ch;
-  margin: clamp(1.1rem, 2.6vh, 1.7rem) 0 0;
+  margin: clamp(0.6rem, 1.4vh, 0.9rem) 0 0;
   color: var(--vn-muted);
-  font-size: clamp(0.96rem, 1.1vw, 1.06rem);
-  line-height: 1.68;
+  font-size: clamp(0.98rem, 1.15vw, 1.1rem);
+  line-height: 1.6;
   opacity: 0;
-  animation: vnAxhIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) 1.35s forwards;
+  animation: vnAxhIn 1.1s cubic-bezier(0.22, 1, 0.36, 1) var(--wait, 2.3s) forwards;
 }
 
 @keyframes vnAxhIn {
-  from { opacity: 0; transform: translateY(12px); }
-  to   { opacity: 1; transform: none; }
+  from { opacity: 0; filter: blur(6px); transform: translateY(8px); }
+  to   { opacity: 1; filter: blur(0); transform: none; }
 }
 
 /* ---------------------------------------------------------------------------
@@ -120,7 +201,7 @@
   gap: 1.5rem;
   margin-top: clamp(1.7rem, 3.6vh, 2.5rem);
   opacity: 0;
-  animation: vnAxhIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) 1.55s forwards;
+  animation: vnAxhIn 1.1s cubic-bezier(0.22, 1, 0.36, 1) var(--wait, 2.6s) forwards;
 }
 
 .vn-axh__cta {
@@ -131,12 +212,13 @@
   padding: 0.9rem 1.55rem;
   border: 0;
   border-radius: 999px;
-  background: var(--vn-teal);
+  background: var(--vn-teal-fill);
   color: #fff;
-  font-family: var(--vn-font-display);
-  font-size: 1rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
+  font-family: var(--vn-font-mono);
+  font-size: 0.68rem;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
   cursor: pointer;
   overflow: hidden;
   transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
@@ -186,9 +268,11 @@
   gap: 0.5rem;
   padding-bottom: 0.35rem;
   color: var(--vn-ink);
-  font-family: var(--vn-font-display);
-  font-size: 1rem;
-  font-weight: 500;
+  font-family: var(--vn-font-mono);
+  font-size: 0.68rem;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
 }
 
 .vn-axh__quiet::after {
@@ -216,58 +300,35 @@
   transform: translate(3px, -3px);
 }
 
-/* ---------------------------------------------------------------------------
-   RAIL — the operating principles, on a hairline at the bottom edge.
-   ------------------------------------------------------------------------ */
-.vn-axh__rail {
-  position: absolute;
-  inset: auto 0 0;
-  z-index: 2;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.4rem 2.2rem;
-  width: min(var(--vn-max), calc(100% - 44px));
-  margin: 0 auto;
-  padding: 0.95rem 0 1.35rem;
-  border-top: 1px solid var(--vn-line);
-  color: var(--vn-muted);
-  font-family: var(--vn-font-mono);
-  font-size: 0.74rem;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  text-align: center;
-  opacity: 0;
-  animation: vnAxhIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) 1.75s forwards;
-}
-
-.vn-axh__rail span {
-  transition: color 260ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.vn-axh__rail span:hover {
-  color: var(--vn-ink);
-}
-
 @media (max-width: 900px) {
   .vn-axh {
     padding-top: calc(var(--vn-nav-h) + 1.5rem);
   }
   .vn-axh__claim {
     max-width: none;
-    font-size: clamp(2rem, 8.6vw, 3.2rem);
+    font-size: clamp(1.9rem, 8.6vw, 3.2rem);
   }
-  .vn-axh__rail {
-    font-size: 0.68rem;
-    gap: 0.3rem 1.2rem;
+  /* too narrow to hold a line whole — the two lines flow as one sentence and
+     wrap balanced, so no word is ever stranded on a line of its own */
+  .vn-axh__claim {
+    text-wrap: balance;
+  }
+  .vn-axh__line {
+    display: inline;
+    white-space: normal;
+  }
+  .vn-axh__eyebrow::before,
+  .vn-axh__eyebrow::after {
+    display: none;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .vn-axh__line > span { transform: none; animation: none; }
+  .vn-axh__w { opacity: 1; filter: none; transform: none; animation: none; }
   .vn-axh__beat,
   .vn-axh__support,
-  .vn-axh__acts,
-  .vn-axh__rail { opacity: 1; animation: none; }
+  .vn-axh__acts { opacity: 1; animation: none; }
+  .vn-axh__horizon { transform: translateX(-50%); animation: none; }
+  .vn-axh__sun { opacity: 1; transform: translate(-50%, 50%); animation: none; }
   .vn-axh__cta::before { display: none; }
 }

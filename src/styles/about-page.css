@@ -321,3 +321,79 @@
     transition-duration: 1ms;
   }
 }
+
+
+/* ---------------------------------------------------------------------------
+   ORIGIN — the seventeen-year continuity, told once.
+
+   The domain was registered in 2025, so anyone running diligence concludes the
+   firm is a year old and then cannot reconcile that with "23 years of SAP
+   delivery". This section answers that before it is asked.
+
+   Styled in the About voice: sentence case, hairlines, no mono caps.
+   ------------------------------------------------------------------------ */
+.vn-about__origin {
+  padding: clamp(3rem, 8vh, 5rem) 0;
+}
+
+.vn-about__originHead {
+  margin: 0.4rem 0 0;
+  max-width: 20ch;
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  font-weight: var(--vn-display-weight);
+  letter-spacing: -0.02em;
+}
+
+.vn-origin {
+  margin: clamp(1.8rem, 4vh, 2.6rem) 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--vn-line);
+}
+
+.vn-origin__row {
+  display: grid;
+  grid-template-columns: minmax(0, 9rem) minmax(0, 1fr);
+  gap: 0.3rem clamp(1.5rem, 4vw, 3rem);
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--vn-line);
+}
+
+.vn-origin__when {
+  color: var(--vn-muted);
+  font-family: var(--vn-font-display);
+  font-size: 1.05rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+.vn-origin__what {
+  font-family: var(--vn-font-display);
+  font-size: clamp(1.2rem, 2.2vw, 1.6rem);
+  font-weight: var(--vn-display-weight);
+  line-height: 1.16;
+  letter-spacing: -0.012em;
+}
+
+.vn-origin__more {
+  grid-column: 2;
+  max-width: 58ch;
+  margin-top: 0.35rem;
+  color: var(--vn-muted);
+  font-size: 1rem;
+  line-height: 1.72;
+}
+
+/* the year the name changed is the one that carries weight */
+.vn-origin__row:last-child .vn-origin__when {
+  color: var(--vn-gold);
+}
+
+@media (max-width: 700px) {
+  .vn-origin__row {
+    grid-template-columns: 1fr;
+  }
+  .vn-origin__more {
+    grid-column: 1;
+  }
+}

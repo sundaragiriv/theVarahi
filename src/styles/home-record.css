@@ -1,0 +1,398 @@
+/* ── Home: reveal, marquee, record, impact model ──────────────────────────
+   Tokens only. Motion uses the one curve in src/lib/motion.ts
+   (cubic-bezier(0.22, 1, 0.36, 1)); every animation here has a reduced-motion
+   path at the bottom of the file. */
+
+/* Line reveal ------------------------------------------------------------- */
+.vn-reveal {
+  margin: 0;
+  color: var(--vn-ink);
+  font-family: var(--vn-font-display);
+  font-weight: var(--vn-display-weight);
+  font-size: clamp(2.2rem, 4.6vw, 4.6rem);
+  line-height: 1.02;
+  letter-spacing: -0.012em;
+}
+.vn-reveal__mask {
+  display: block;
+  overflow: hidden;
+  /* room for descenders so the mask does not clip them */
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+.vn-reveal__line {
+  display: block;
+  will-change: transform;
+}
+
+/* Marquee ----------------------------------------------------------------- */
+.vn-marquee {
+  --gap: clamp(2.2rem, 5vw, 4.4rem);
+  display: flex;
+  gap: var(--gap);
+  overflow: hidden;
+  padding: 1.1rem 0;
+  border-block: 1px solid var(--vn-line);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+.vn-marquee__track {
+  display: flex;
+  flex-shrink: 0;
+  gap: var(--gap);
+  min-width: 100%;
+  justify-content: space-around;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  animation: vn-marquee 46s linear infinite;
+}
+.vn-marquee:hover .vn-marquee__track,
+.vn-marquee:focus-within .vn-marquee__track {
+  animation-play-state: paused;
+}
+.vn-marquee li {
+  white-space: nowrap;
+  font-family: var(--vn-font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--vn-muted);
+  transition: color 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.vn-marquee li:hover { color: var(--vn-ink); }
+@keyframes vn-marquee {
+  to { transform: translateX(calc(-100% - var(--gap))); }
+}
+
+/* Record ------------------------------------------------------------------ */
+.vn-record__intro {
+  max-width: 62rem;
+  margin-bottom: clamp(2.5rem, 6vw, 5rem);
+}
+.vn-record__intro .vn-eyebrow { margin-bottom: 1.1rem; }
+
+.vn-record__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: start;
+}
+
+.vn-record__stage {
+  position: sticky;
+  top: 14vh;
+  aspect-ratio: 4 / 5;
+  max-height: 72vh;
+  overflow: hidden;
+  border-radius: 18px;
+  border: 1px solid var(--vn-line);
+  background: var(--vn-paper);
+}
+.vn-record__art {
+  position: absolute;
+  inset: 0;
+}
+/* Night above, so the counter always sits on navy, never on the sun. */
+.vn-record__stage-veil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(var(--vn-paper-rgb), 0.78) 0%, rgba(var(--vn-paper-rgb), 0) 34%);
+  pointer-events: none;
+}
+.vn-record__counter {
+  position: absolute;
+  top: 1.2rem;
+  left: 1.3rem;
+  display: flex;
+  gap: 0.5rem;
+  margin: 0;
+  font-family: var(--vn-font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  color: var(--vn-muted);
+}
+.vn-record__counter span:first-child { color: var(--vn-gold); }
+
+.vn-record__steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.vn-record__step {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 64vh;
+  padding: 2rem 0;
+  border-top: 1px solid var(--vn-line);
+}
+.vn-record__step:first-child { border-top: 0; }
+
+.vn-record__inline-art { display: none; }
+
+.vn-record__meta {
+  display: flex;
+  gap: 1rem;
+  margin: 0 0 0.9rem;
+  font-family: var(--vn-font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--vn-gold);
+}
+.vn-record__client {
+  margin: 0 0 1rem;
+  font-size: clamp(1.6rem, 2.6vw, 2.3rem);
+  color: var(--vn-muted);
+  transition: color 500ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.vn-record__step.is-active .vn-record__client { color: var(--vn-ink); }
+
+.vn-record__move {
+  max-width: 34rem;
+  margin: 0 0 1.8rem;
+  color: var(--vn-muted);
+  font-size: 1.04rem;
+  line-height: 1.6;
+}
+
+.vn-record__figs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+  gap: 1.4rem 1.6rem;
+  margin: 0 0 1.8rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--vn-line-dark);
+}
+.vn-record__figs div {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 0.35rem;
+}
+.vn-record__figs dd {
+  margin: 0;
+  font-family: var(--vn-font-display);
+  font-weight: var(--vn-display-weight);
+  font-size: clamp(1.7rem, 2.8vw, 2.5rem);
+  line-height: 1;
+  color: var(--vn-ink);
+  font-variant-numeric: tabular-nums;
+}
+.vn-record__figs .is-phrase { justify-content: flex-end; }
+.vn-record__figs .is-phrase dd {
+  font-size: clamp(1.05rem, 1.4vw, 1.2rem);
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.vn-record__figs dt {
+  font-size: 0.85rem;
+  color: var(--vn-muted);
+}
+
+.vn-record__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  align-self: flex-start;
+  min-height: 44px;
+  font-family: var(--vn-font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--vn-teal);
+}
+.vn-record__link svg { transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1); }
+.vn-record__link:hover svg { transform: translateX(3px); }
+
+@media (max-width: 900px) {
+  .vn-record__grid { grid-template-columns: 1fr; }
+  .vn-record__stage { display: none; }
+  .vn-record__step { min-height: 0; padding: 2.4rem 0; }
+  .vn-record__client { color: var(--vn-ink); }
+  .vn-record__inline-art {
+    display: block;
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+    background: var(--vn-paper);
+    margin-bottom: 1.4rem;
+    border-radius: 14px;
+    border: 1px solid var(--vn-line);
+  }
+}
+
+/* Impact model ------------------------------------------------------------ */
+.vn-impact__intro {
+  max-width: 44rem;
+  margin-bottom: clamp(2.2rem, 5vw, 3.6rem);
+}
+.vn-impact__intro .vn-eyebrow { margin-bottom: 1.1rem; }
+.vn-impact__lede {
+  margin: 1.4rem 0 0;
+  max-width: 36rem;
+  color: var(--vn-muted);
+  font-size: 1.04rem;
+  line-height: 1.6;
+}
+
+.vn-impact__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(1.6rem, 4vw, 3.4rem);
+  align-items: start;
+}
+
+.vn-impact__inputs fieldset {
+  margin: 0 0 1.4rem;
+  padding: 0;
+  border: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+.vn-impact__inputs legend {
+  margin-bottom: 0.7rem;
+  font-family: var(--vn-font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--vn-gold);
+}
+.vn-impact__field label {
+  display: block;
+  min-height: 2.4em;
+  margin-bottom: 0.4rem;
+  font-size: 0.84rem;
+  line-height: 1.25;
+  color: var(--vn-muted);
+}
+.vn-impact__input {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 2.9rem;
+  padding: 0 0.8rem;
+  border: 1px solid var(--vn-line);
+  border-radius: 10px;
+  background: rgb(var(--vn-surface-rgb));
+  color: var(--vn-muted);
+  font-size: 0.9rem;
+  transition: border-color 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.vn-impact__input:focus-within {
+  border-color: var(--vn-teal);
+  box-shadow: 0 0 0 2px rgba(108, 150, 255, 0.45);
+}
+.vn-impact__input input {
+  flex: 1;
+  align-self: stretch;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--vn-ink);
+  font: inherit;
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+  outline: none;
+}
+
+.vn-impact__realise {
+  padding: 1.1rem 1.2rem;
+  border: 1px solid var(--vn-line-dark);
+  border-radius: 12px;
+}
+.vn-impact__realise label {
+  display: block;
+  margin-bottom: 0.8rem;
+  color: var(--vn-muted);
+  font-size: 0.92rem;
+}
+.vn-impact__realise strong { color: var(--vn-gold); font-weight: 400; }
+.vn-impact__realise input {
+  width: 100%;
+  accent-color: var(--vn-teal-fill);
+  min-height: 44px;
+}
+
+.vn-impact__out {
+  position: sticky;
+  top: 12vh;
+  padding: clamp(1.4rem, 3vw, 2.2rem);
+  border: 1px solid var(--vn-line);
+  border-radius: 18px;
+  background:
+    radial-gradient(120% 70% at 50% 120%, rgba(var(--vn-violet-rgb), 0.18), transparent 60%),
+    rgb(var(--vn-surface-rgb));
+}
+.vn-impact__total-label {
+  margin: 0;
+  font-family: var(--vn-font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--vn-muted);
+}
+.vn-impact__total {
+  margin: 0.4rem 0 1.4rem;
+  font-family: var(--vn-font-display);
+  font-weight: var(--vn-display-weight);
+  font-size: clamp(3rem, 7vw, 5.4rem);
+  line-height: 1;
+  color: var(--vn-ink);
+  font-variant-numeric: tabular-nums;
+}
+.vn-impact__rows { border-top: 1px solid var(--vn-line); }
+.vn-impact__row {
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--vn-line);
+}
+.vn-impact__row-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0 0 0.3rem;
+  color: var(--vn-ink);
+}
+.vn-impact__row-head strong {
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.vn-impact__why {
+  margin: 0;
+  font-family: var(--vn-font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.04em;
+  line-height: 1.6;
+  color: var(--vn-muted);
+}
+.vn-impact__fine {
+  margin: 1.2rem 0 1.4rem;
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: var(--vn-muted);
+}
+.vn-impact__cta { width: 100%; }
+
+@media (max-width: 960px) {
+  .vn-impact__grid { grid-template-columns: 1fr; }
+  .vn-impact__out { position: static; }
+}
+@media (max-width: 560px) {
+  .vn-impact__inputs fieldset { grid-template-columns: 1fr 1fr; }
+}
+
+/* Reduced motion ---------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .vn-marquee { -webkit-mask-image: none; mask-image: none; }
+  .vn-marquee__track {
+    animation: none;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 0.8rem 2rem;
+    min-width: 0;
+  }
+  .vn-marquee__track--copy { display: none; }
+}
+

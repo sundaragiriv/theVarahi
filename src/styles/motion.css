@@ -1,0 +1,122 @@
+/* ============================================================================
+   MOTION — the site-wide layer.
+
+   One system instead of per-page animation code:
+     · [data-rv]       content that rises into place as it enters the viewport.
+                       Set by components/AutoReveal; React never owns the
+                       attribute, so a re-render cannot fight it.
+     · main h1         every page headline enters through a mask.
+     · .vn-pattern     the generative art canvas (components/PatternArt).
+     · .vn-art-frame   a framed pattern with the night-sky veil over it.
+
+   Everything collapses to "already there" under prefers-reduced-motion.
+   ========================================================================= */
+
+:root {
+  --vn-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-rv] {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  transition:
+    opacity 800ms var(--vn-ease-out),
+    transform 1000ms var(--vn-ease-out);
+  transition-delay: var(--rv-d, 0ms);
+}
+[data-rv="in"] {
+  opacity: 1;
+  transform: none;
+}
+
+/* Page headlines enter like a film title: out of a soft focus, the tracking
+   settling as it sharpens, held back until the page itself has faded up.
+   The home claim and RevealLines headings run their own entrances. */
+@keyframes vn-h1-in {
+  from {
+    opacity: 0;
+    filter: blur(14px);
+    letter-spacing: 0.03em;
+    transform: translate3d(0, 0.18em, 0);
+  }
+  60% {
+    filter: blur(0);
+  }
+  to {
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
+}
+.vn-site main h1:not(.vn-axh__claim):not(.vn-reveal) {
+  animation: vn-h1-in 1700ms var(--vn-ease-out) 380ms both;
+}
+
+/* the lede and kicker around a page title follow it in, a beat later */
+@keyframes vn-fade-up {
+  from { opacity: 0; transform: translate3d(0, 10px, 0); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ---------------------------------------------------------------------------
+   PATTERN ART
+   ------------------------------------------------------------------------ */
+.vn-pattern {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.vn-art-frame {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--vn-line);
+  border-radius: 18px;
+  background: var(--vn-paper);
+}
+/* night at the top edge, so any label laid over the art sits on navy */
+.vn-art-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(var(--vn-paper-rgb), 0.6) 0%, rgba(var(--vn-paper-rgb), 0) 40%);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-rv] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .vn-site main h1:not(.vn-axh__claim):not(.vn-reveal) {
+    animation: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   HERO ART — components/HeroArt. The section that holds it becomes the frame.
+   ------------------------------------------------------------------------ */
+section:has(> .vn-hero-art) {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.vn-hero-art {
+  position: absolute;
+  inset: 0 0 0 40%;
+  z-index: -1;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 50%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 50%);
+  opacity: 0.85;
+}
+@media (max-width: 760px) {
+  .vn-hero-art {
+    inset: 0;
+    opacity: 0.3;
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 85%);
+    mask-image: linear-gradient(180deg, #000 0%, transparent 85%);
+  }
+}

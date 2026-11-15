@@ -44,18 +44,31 @@ curl -s https://thevarahi.com/ | grep -oE 'assets/index-[A-Za-z0-9_-]+\.css'
 file. Secrets go in `.env` (gitignored) or user-scoped config, never `.mcp.json`.
 
 ## Design system — these are guardrails, not suggestions
-Tokens live in `src/index.css` as `--vn-*` custom properties, with a full light/dark pair.
+The palette is **HORIZON** — one light source sitting low, night sky above it.
+`docs/DESIGN-DIRECTION.md` holds the reasoning and the measured contrast table; read it
+before changing a colour. Tokens live in `src/index.css` as `--vn-*` custom properties.
 Always use the token, never a raw hex or a Tailwind color for brand surfaces.
 
-- **Type:** Rajdhani = display/title/mono voice. Inter = body.
+- **Dark only.** There is no light mode and no theme toggle. The concept is a night sky with
+  one light in it; there is no honest light-mode version of that. Do not reintroduce
+  `html[data-theme='dark']` or a `prefers-color-scheme` branch.
+- **Type:** Archivo = display (300) and body (400). Martian Mono = the label voice — nav,
+  buttons, eyebrows, kickers, numerals; uppercase and tracked. **No `font-stretch` anywhere** —
+  an expanded axis at headline size reads as type that has been pulled. Tested and rejected.
 - **Headings are never bold.** `--vn-display-weight: 300`. Big and light is the owner's explicit
   call. Do not "fix" this to 600/700.
 - **Ink/paper:** `--vn-ink` on `--vn-paper`; `--vn-paper-2` for the recessed band;
   `--vn-surface-rgb` for elevated cards.
-- **Accent:** `--vn-teal` (#2854e6) is the action blue — 37 usages, it means "clickable".
-  `--vn-gold` is turmeric, used sparingly. `--vn-violet-rgb` is decorative only.
+- **Accent:** the action blue is split, because on a dark ground text and fills need opposite
+  values. `--vn-teal` (#6c96ff) is the action colour **as text** — 63 usages, it means
+  "clickable". `--vn-teal-fill` (#2854e6) is the action colour **as a solid fill**, white label
+  on it. Never use `--vn-teal` as a background, never `--vn-teal-fill` as text.
+- **Warm light never carries small text.** `--vn-gold` is turmeric and is safe down to label
+  size. `--vn-ember` is **glow-only** — it fails as text on every ground here.
+  `--vn-violet-rgb` kept its name but is no longer violet; it is ember, decorative only.
 - **Contrast is already tuned to AA** and annotated inline in `index.css`. If you change a
-  colour, recompute the ratio and update the comment.
+  colour, recompute the ratio and update both the comment and the table in
+  `docs/DESIGN-DIRECTION.md`. Both, or neither is true.
 - Container width: `--vn-max: 1180px`.
 
 ## Brand facts (don't invent alternatives)
@@ -64,5 +77,6 @@ to `/api/contact` in production. Proof and client references on the site are **r
 a placeholder testimonial, a fake logo wall, or an invented metric.
 
 ## Building new UI
-Follow `docs/DESIGN-WORKFLOW.md`. Short version: design system first, one page as proof, then
-`/design-audit` before you call it done.
+Read `docs/DESIGN-DIRECTION.md` first — it says what the palette means, which is what stops a
+change from being arbitrary. Then follow `docs/DESIGN-WORKFLOW.md`: design system first, one
+page as proof, then `/design-audit` before you call it done.

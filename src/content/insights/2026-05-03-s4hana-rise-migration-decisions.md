@@ -7,7 +7,7 @@ tags: ["Varahi", "sapInsights", "RISE with SAP", "S/4HANA", "Migration", "Clean 
 draft: false
 ---
 
-SAP has made the cloud transition unavoidable. Extended maintenance for ECC ends in 2027. RISE with SAP is the go-to vehicle for most enterprise moves. But the programme name has made the conversation too easy: organisations are choosing RISE before they have resolved the decisions that will determine whether the migration is a platform reset or an expensive lift-and-shift.
+SAP has made the cloud transition unavoidable. Mainstream maintenance for ECC ends in 2027, and optional extended maintenance runs only to 2030. RISE with SAP is the go-to vehicle for most enterprise moves. But the programme name has made the conversation too easy: organisations are choosing RISE before they have resolved the decisions that will determine whether the migration is a platform reset or an expensive lift-and-shift.
 
 These are the seven decisions that matter most. Get them right early and you gain options. Defer them and the system integrator will make them for you — usually in whatever way keeps the programme on schedule.
 
@@ -37,7 +37,7 @@ Before scoping the technical migration, map every process that will move to S/4H
 - Does a third-party product on the SAP ecosystem solve it better?
 - Is the gap a legacy of a previous implementation decision that nobody has questioned since?
 
-The Gartner ERP Market Guide (2025) found that organisations that conducted structured process redesign before migration achieved 30% faster post-go-live adoption and 22% lower support costs in year one compared to those that migrated existing processes as-is.
+In our experience, organisations that redesign processes before migration adopt faster after go-live, and carry lower support costs in year one, than those that migrate existing processes as-is.
 
 Most gaps fall into the third category. That is not a criticism — it is the normal result of systems that were configured in 2008 and never revisited.
 
@@ -84,7 +84,7 @@ Key BTP architectural decisions:
 
 **Event architecture**: SAP Event Mesh enables loose coupling between S/4HANA and downstream systems. Designing for event-driven architecture from day one — rather than retrofitting it later — dramatically simplifies the AI integration work that will follow go-live.
 
-**Analytics and AI**: Datasphere is the data fabric that connects S/4HANA transactional data to SAP Analytics Cloud and to AI models. Scoping Datasphere as part of the RISE programme, rather than as a follow-on project, halves the integration work.
+**Analytics and AI**: Datasphere is the data fabric that connects S/4HANA transactional data to SAP Analytics Cloud and to AI models. Scoping Datasphere as part of the RISE programme, rather than as a follow-on project, removes a large share of the integration work.
 
 ---
 
@@ -104,7 +104,7 @@ Private pricing arrangements between SAP and hyperscalers change annually. Invol
 
 The migration programme ends. The SAP organisation does not.
 
-S/4HANA on RISE operates on a continuous upgrade model. SAP ships quarterly feature packs. The customer organisation needs a team that can evaluate each release, test impacts on extensions and integrations, and deploy within a reasonable window. This is not a hypercare team — it is a permanent capability.
+S/4HANA on RISE runs on a release cadence you cannot opt out of: Private Edition ships a new release every two years with feature packs in between, and the contract obliges you to stay on a supported release. The customer organisation needs a team that can evaluate each release, test impacts on extensions and integrations, and deploy within a reasonable window. This is not a hypercare team — it is a permanent capability.
 
 Define the post-go-live model before go-live:
 
@@ -136,7 +136,6 @@ The decisions above are not the only ones you will face. But they are the ones w
 - SAP SE. *RISE with SAP: Solution Overview.* SAP Help Portal, 2025. [help.sap.com](https://help.sap.com)
 - SAP SE. *Clean Core for SAP S/4HANA Cloud.* SAP Community Whitepaper, 2024.
 - Gartner. *Magic Quadrant for Cloud ERP for Product-Centric Enterprises.* Gartner Research, October 2025.
-- Gartner. *ERP Market Guide: S/4HANA Migration Patterns.* Gartner Research, 2025.
 - SAP SE. *SAP S/4HANA Migration Cockpit — Best Practices Guide.* SAP Help Portal, 2025.
 - Syniti. *Enterprise Data Migration: The Definitive Guide.* Syniti Knowledge Base, 2025.
 - SAP SE. *SAP Business Technology Platform — Architecture Reference.* SAP BTP Documentation, 2025.

@@ -1,16 +1,18 @@
-@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@200;300;400;500&family=Martian+Mono:wght@300;400;500&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  /* Rajdhani carries the display voice — headers use the non-bold (medium) weight
-     so it never reads heavy. Inter carries running body copy. */
-  --vn-font-display: "Rajdhani", system-ui, sans-serif;
-  --vn-font-title: "Rajdhani", system-ui, sans-serif;
-  --vn-font-mono: "Rajdhani", system-ui, sans-serif;
-  --vn-font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* Archivo carries display AND body — one family, two weights, always at its
+     DRAWN WIDTH. An expanded axis at headline size reads as type that has been
+     pulled; that was tested and rejected. Never add font-stretch here.
+     Martian Mono carries the label voice, where the personality actually is. */
+  --vn-font-display: "Archivo", "Segoe UI", system-ui, sans-serif;
+  --vn-font-title: "Archivo", "Segoe UI", system-ui, sans-serif;
+  --vn-font-mono: "Martian Mono", ui-monospace, "Cascadia Mono", monospace;
+  --vn-font-body: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
   /* Thin display weight — owner wants big, light headings, never bold. */
   --vn-display-weight: 300;
   font-family: var(--vn-font-body);
@@ -39,19 +41,25 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Three-tier voice.
-   Bebas (display): H1 poster moments — hero and pillar titles only.
-   Oswald (title):  H2/H3/H4 section + long titles, sentence-case, readable at length.
-   JetBrains Mono:  nav, buttons, eyebrows, kickers, numerals. */
+/* Two voices, deliberately far apart.
+   Archivo 300 (display): h1-h4 and the wordmark.
+   Martian Mono (label):  nav, buttons, eyebrows, kickers, numerals — uppercase
+                          and tracked. Tracking is the identity, not weight. */
 h1, h2, h3, h4,
-.vn-wordmark,
+.vn-wordmark {
+  font-family: var(--vn-font-display);
+}
+
 .vn-button,
 .vn-header__cta,
 .vn-nav a,
 .vn-eyebrow,
 .vn-card-kicker,
 .vn-nav__num {
-  font-family: var(--vn-font-display);
+  font-family: var(--vn-font-mono);
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
 }
 
 /* Non-bold display voice — headers use the medium weight, never 700. */
@@ -83,70 +91,147 @@ button {
 }
 
 /* ============================================================================
-   VARAHI — brand tokens. Light is the default; dark is a toggle on <html>.
-   Light  = the Gemini reference: near-white violet-tinted paper, blue action.
-   Dark   = CCA's depth: near-black base, elevated solid cards. No aurora,
-            no blurred blobs, no gradient text.
+   VARAHI — HORIZON. One light source, sitting low, night sky above it.
+   See docs/DESIGN-DIRECTION.md for the reasoning and the full contrast table.
 
-   Blue = action (buttons, links, focus). Violet = brand (eyebrows, marks).
-   A violet primary button is a bug.
+   DARK ONLY. There is no light mode and no toggle: the concept is a night sky
+   with one light in it, and there is no honest light-mode version of that.
+   Do not reintroduce html[data-theme='dark'] or a prefers-color-scheme branch.
+
+   The page is built as ALTITUDE —
+     --vn-paper     the zenith:        nav, page top, footer
+     --vn-paper-2   the reading ground: standard bands
+     --vn-surface   nearer the light:   elevated cards
+   and warm light (gold, ember) appears only where nothing has to be read.
+
+   Blue = action. Gold = light. A gold primary button is a bug, and so is
+   body copy on a warm ground.
    ========================================================================= */
 body.vn-body {
-  /* Shape / rhythm — mode independent */
+  color-scheme: dark;
+
+  /* Shape / rhythm */
   --vn-max: 1180px;
 
   /* Channel tokens. Every rgba() in this file resolves through these, which is
-     what lets dark mode work without rewriting 137 colour stops. */
-  --vn-accent-rgb: 40, 84, 230;      /* blue  */
-  --vn-violet-rgb: 118, 66, 224;     /* violet */
+     what let the whole site retheme from this one block. */
+  --vn-accent-rgb: 40, 84, 230;      /* blue */
+  --vn-violet-rgb: 217, 128, 31;     /* LEGACY NAME — this is ember now. Decorative only. */
   --vn-gold-rgb: 242, 178, 51;       /* turmeric */
 
-  /* --- LIGHT (default) --- */
-  --vn-ink: #14183a;
-  --vn-ink-rgb: 20, 24, 58;
-  --vn-muted: #565e7a;
-  --vn-muted-rgb: 86, 94, 122;
-  --vn-deep: #1b2a6b;                /* deep blue: headings, dark CTA fills */
-  --vn-teal: #2854e6;                /* ACTION blue (name kept: 37 usages) */
-  --vn-sage: #6389ff;
-  --vn-gold: #965d0a;                /* turmeric, readable as text on light */
-  --vn-paper: #fbfaff;
-  --vn-paper-2: #f2f1fb;
-  --vn-paper-2-rgb: 242, 241, 251;
-  --vn-surface-rgb: 255, 255, 255;
-  --vn-shadow-rgb: 27, 31, 99;
-  --vn-line: rgba(var(--vn-ink-rgb), 0.11);
-  --vn-line-dark: rgba(var(--vn-surface-rgb), 0.22);
+  /* Ratios below are measured, not estimated. Change one and you must
+     recompute it here AND in docs/DESIGN-DIRECTION.md. Both, or neither
+     is true. AA floor: 4.5 body, 3.0 large. */
+  --vn-ink: #f3f6ff;                 /* 17.7 on paper · 15.7 on paper-2 · 13.4 on surface */
+  --vn-ink-rgb: 243, 246, 255;
+  --vn-muted: #8697c4;               /*  6.6 on paper ·  5.8 on paper-2 ·  5.0 on surface */
+  --vn-muted-rgb: 134, 151, 196;
+  --vn-deep: #cfdcff;                /* lit cloud, for light pill fills — paper on it 14.0 */
+  --vn-teal: #6c96ff;                /* ACTION, AS TEXT (63 usages) — 6.0 on paper-2       */
+  --vn-teal-fill: #2854e6;           /* ACTION, AS FILL — white label on it 6.0            */
+  --vn-sage: #a9c2ff;                /* de-emphasised link, hover lift */
+  --vn-gold: #f2b233;                /* turmeric — 10.2 on paper, safe to label size */
+  --vn-gold-lit: #ffd27a;            /* the sun core — 11.9 on paper-2 */
+  --vn-ember: #d9801f;               /* GLOW ONLY. Fails as text on every ground here. */
+  --vn-paper: #030a33;               /* saturated navy, not near-black: the sky is blue */
+  --vn-paper-rgb: 3, 10, 51;
+  --vn-paper-2: #08164f;
+  --vn-paper-2-rgb: 8, 22, 79;
+  --vn-surface-rgb: 15, 34, 104;      /* elevated card, solid */
+  --vn-shadow-rgb: 2, 5, 16;
+  --vn-line: rgba(150, 180, 255, 0.16);
+  --vn-line-dark: rgba(242, 178, 51, 0.26);   /* the warm hairline */
 
   color: var(--vn-ink);
   background: var(--vn-paper);
-  transition: background-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
-              color 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* --- DARK: CCA's depth, none of its aurora --- */
-html[data-theme='dark'] body.vn-body {
-  color-scheme: dark;
+/* ---------------------------------------------------------------------------
+   THE HORIZON RULE — the signature divider. A hard gold edge with warmth
+   bleeding upward off it, replacing the flat hairline at boundaries that
+   matter. More than three on a page and it has stopped meaning anything.
+   ------------------------------------------------------------------------ */
+.vn-horizon {
+  position: relative;
+  height: 1px;
+  border: 0;
+  margin: 0;
+  background: linear-gradient(90deg,
+    transparent,
+    var(--vn-line-dark) 18%,
+    var(--vn-gold) 50%,
+    var(--vn-line-dark) 82%,
+    transparent);
+}
 
-  --vn-accent-rgb: 58, 100, 239;
-  --vn-violet-rgb: 164, 122, 251;
-  --vn-gold-rgb: 247, 198, 91;
+.vn-horizon::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 150px;
+  pointer-events: none;
+  background: radial-gradient(60% 150px at 50% 100%,
+    rgba(var(--vn-violet-rgb), 0.20), transparent 72%);
+}
 
-  --vn-ink: #eaedf8;
-  --vn-ink-rgb: 234, 237, 248;
-  --vn-muted: #9aa3bc;
-  --vn-muted-rgb: 154, 163, 188;
-  --vn-deep: #c3d0ff;
-  --vn-teal: #3a64ef;                /* AA against white label: 4.94:1 */
-  --vn-sage: #91aeff;
-  --vn-gold: #f7c65b;
-  --vn-paper: #070b16;               /* the base all three repos already agreed on */
-  --vn-paper-2: #0d1424;
-  --vn-paper-2-rgb: 13, 20, 36;
-  --vn-surface-rgb: 22, 30, 51;      /* elevated card, solid */
-  --vn-shadow-rgb: 2, 4, 16;
-  --vn-line: rgba(255, 255, 255, 0.09);
-  --vn-line-dark: rgba(255, 255, 255, 0.16);
+/* ---------------------------------------------------------------------------
+   BACKLIT — the reference image's actual trick. The subject is dark and the
+   light is BEHIND it. This is why that picture has depth without anything in
+   it being bright: nothing is lit from the front.
+
+   The glow lives on ::before at z-index -1, OUTSIDE the element box, so it
+   never sits under running text and never costs contrast. That is the whole
+   reason this is safe to use freely and a background-image is not.
+   ------------------------------------------------------------------------ */
+.vn-backlit {
+  position: relative;
+  isolation: isolate;
+}
+
+.vn-backlit::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -14% -6% -22%;
+  pointer-events: none;
+  background:
+    radial-gradient(52% 44% at 50% 100%, rgba(var(--vn-gold-rgb), 0.28), transparent 70%),
+    radial-gradient(78% 60% at 50% 108%, rgba(var(--vn-violet-rgb), 0.20), transparent 74%);
+  filter: blur(18px);
+}
+
+/* Cool variant — the same move, but for bands that sit high and cold. */
+.vn-backlit--cool::before {
+  background:
+    radial-gradient(54% 46% at 50% 100%, rgba(var(--vn-accent-rgb), 0.34), transparent 70%),
+    radial-gradient(80% 62% at 50% 108%, rgba(var(--vn-accent-rgb), 0.16), transparent 76%);
+}
+
+/* RIM LIGHT — the edge of a dark form catching the sun. One hairline, warm,
+   brightest off-centre so it reads as a light source rather than a border. */
+.vn-rimlit {
+  position: relative;
+}
+
+.vn-rimlit::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(90deg,
+    transparent,
+    rgba(var(--vn-gold-rgb), 0.55) 32%,
+    rgba(var(--vn-gold-rgb), 0.18) 64%,
+    transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vn-backlit::before { filter: none; }
 }
 
 .vn-site {
@@ -236,8 +321,10 @@ html[data-theme='dark'] body.vn-body {
 .vn-mobile-menu a {
   border-radius: 8px;
   color: var(--vn-ink);
-  font-size: 0.9rem;
-  font-weight: 650;
+  /* 0.9rem/650 was sized for Rajdhani. Martian Mono sets far wider, and with
+     0.18em tracking on top the five nav items would run off the measure. */
+  font-size: 0.72rem;
+  font-weight: 400;
 }
 
 .vn-nav a,
@@ -311,7 +398,7 @@ html[data-theme='dark'] body.vn-body {
   padding: 0.72rem 0.8rem;
   border: 1px solid var(--vn-line);
   border-radius: 10px;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.7), rgba(var(--vn-paper-2-rgb), 0.82));
+  background: linear-gradient(180deg, rgba(var(--vn-surface-rgb), 0.92), rgba(var(--vn-paper-2-rgb), 0.82));
   color: var(--vn-deep);
   transition: border-color 160ms ease, background 160ms ease, transform 160ms ease;
 }
@@ -332,7 +419,7 @@ html[data-theme='dark'] body.vn-body {
 .vn-mega-menu a:hover,
 .vn-mega-menu a:focus-visible {
   border-color: rgba(var(--vn-shadow-rgb), 0.28);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(var(--vn-paper-2-rgb), 0.94));
+  background: linear-gradient(180deg, rgba(var(--vn-surface-rgb), 1), rgba(var(--vn-paper-2-rgb), 0.94));
   transform: translateY(-1px);
 }
 
@@ -700,7 +787,7 @@ html[data-theme='dark'] body.vn-body {
 }
 
 .vn-glyph--ai {
-  background: var(--vn-teal);
+  background: var(--vn-teal-fill);
 }
 
 .vn-glyph--agentic {
@@ -736,7 +823,7 @@ html[data-theme='dark'] body.vn-body {
   border-radius: 12px;
   background: linear-gradient(180deg, rgba(var(--vn-accent-rgb), 0.08), rgba(var(--vn-accent-rgb), 0.04));
   color: var(--vn-teal);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
 }
 
 .vn-gateway-card__icon .vn-glyph {
@@ -928,7 +1015,7 @@ html[data-theme='dark'] body.vn-body {
 .vn-layer__glyph { color: var(--vn-teal); margin-bottom: 0.2rem; }
 .vn-layer__kicker {
   font-family: var(--vn-font-mono);
-  font-size: 0.7rem;
+  font-size: 0.56rem;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -968,7 +1055,7 @@ html[data-theme='dark'] body.vn-body {
   width: 5px;
   height: 5px;
   border-radius: 50%;
-  background: var(--vn-teal);
+  background: var(--vn-teal-fill);
 }
 .vn-layer__cta {
   display: inline-flex;
@@ -977,7 +1064,7 @@ html[data-theme='dark'] body.vn-body {
   margin-top: auto;
   padding-top: 0.9rem;
   font-family: var(--vn-font-mono);
-  font-size: 0.82rem;
+  font-size: 0.66rem;
   font-weight: 600;
   letter-spacing: 0.03em;
   color: var(--vn-teal);
@@ -999,7 +1086,7 @@ html[data-theme='dark'] body.vn-body {
   display: block;
   margin-bottom: 0.7rem;
   font-family: var(--vn-font-mono);
-  font-size: 0.72rem;
+  font-size: 0.58rem;
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -1053,7 +1140,7 @@ html[data-theme='dark'] body.vn-body {
 }
 .vn-form-mark span {
   font-family: var(--vn-font-mono);
-  font-size: 0.72rem;
+  font-size: 0.58rem;
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -1154,7 +1241,7 @@ html[data-theme='dark'] body.vn-body {
 .vn-cred__label {
   margin: 0 0 0.9rem;
   font-family: var(--vn-font-mono);
-  font-size: 0.72rem;
+  font-size: 0.58rem;
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -1414,7 +1501,7 @@ html[data-theme='dark'] body.vn-body {
   margin-bottom: 1.55rem;
   border-radius: 14px;
   background: linear-gradient(180deg, rgba(var(--vn-shadow-rgb), 0.08), rgba(var(--vn-shadow-rgb), 0.04));
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
 }
 
 .vn-what-we-do-panel__glyph .vn-glyph {
@@ -1530,7 +1617,7 @@ html[data-theme='dark'] body.vn-body {
   width: 0.38rem;
   height: 0.38rem;
   border-radius: 999px;
-  background: var(--vn-teal);
+  background: var(--vn-teal-fill);
 }
 
 .vn-flow {
@@ -2312,7 +2399,7 @@ html[data-theme='dark'] body.vn-body {
 }
 
 .vn-story-tile--2 {
-  background: var(--vn-teal);
+  background: var(--vn-teal-fill);
 }
 
 .vn-story-tile--3 {
@@ -2975,7 +3062,7 @@ html[data-theme='dark'] body.vn-body {
 .vn-proof-filters button {
   font-family: var(--vn-font-mono);
   font-weight: 600;
-  font-size: 0.82rem;
+  font-size: 0.66rem;
   letter-spacing: 0.04em;
   padding: 0.42rem 0.9rem;
   border: 1px solid var(--vn-line);
@@ -2987,7 +3074,7 @@ html[data-theme='dark'] body.vn-body {
 }
 .vn-proof-filters button:hover { color: var(--vn-ink); border-color: var(--vn-line-dark); }
 .vn-proof-filters button.is-active {
-  background: var(--vn-teal);
+  background: var(--vn-teal-fill);
   border-color: var(--vn-teal);
   color: #fff;
 }
@@ -3162,7 +3249,8 @@ html[data-theme='dark'] body.vn-body {
   color: #c33b37;
   margin: 0;
 }
-html[data-theme='dark'] .vn-form__error { color: #fb7185; }
+/* was dark-only; dark is now the only mode */
+.vn-form__error { color: #fb7185; }
 
 .vn-form--sent {
   display: flex;
@@ -3202,7 +3290,7 @@ html[data-theme='dark'] .vn-form__error { color: #fb7185; }
   .vn-article-hero__meta { gap: 1.4rem; }
 }
 
-/* --- Wordmark (flat SVG mark + Rajdhani lockup) --- */
+/* --- Wordmark (flat SVG mark + Archivo lockup) --- */
 .vn-wordmark {
   display: inline-flex;
   align-items: center;
@@ -3464,7 +3552,7 @@ html[data-theme='dark'] .vn-form__error { color: #fb7185; }
 .vn-hero__meta dd {
   margin: 0;
   font-family: var(--vn-font-mono);
-  font-size: 0.72rem;
+  font-size: 0.58rem;
   letter-spacing: 0.07em;
   text-transform: uppercase;
   color: var(--vn-muted);
@@ -3474,7 +3562,7 @@ html[data-theme='dark'] .vn-form__error { color: #fb7185; }
 }
 
 /* ----------------------------------------------------------------------------
-   OWNER OVERRIDE — every heading thin (Rajdhani Light), never bold.
+   OWNER OVERRIDE — every heading thin (Archivo Light), never bold.
    Scoped to .vn-site (the app wrapper) so it beats the scattered per-section
    weights (800/850/760) on equal specificity by coming last. Stat numerals and
    labels use <strong>/<span>, not headings, so they keep their weight.
@@ -3521,7 +3609,7 @@ html[data-theme='dark'] .vn-form__error { color: #fb7185; }
   bottom: 0;
   left: 0;
   width: 2px;
-  background: var(--vn-teal);
+  background: var(--vn-teal-fill);
   transform: scaleY(0);
   transform-origin: top;
   transition: transform 460ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -3661,7 +3749,7 @@ html[data-theme='dark'] .vn-form__error { color: #fb7185; }
   position: absolute;
   inset: auto 0 0 0;
   height: 2px;
-  background: var(--vn-teal);
+  background: var(--vn-teal-fill);
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 460ms cubic-bezier(0.22, 1, 0.36, 1);

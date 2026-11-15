@@ -15,17 +15,25 @@ import VortexFigure from './geometry/VortexFigure';
 import OrbField from './OrbField';
 import '../../styles/page-hero.css';
 
-const CLAIM = ['Everyone else', 'solves a third', 'of it.'];
+const CLAIM = ['Four disciplines', 'have to meet.', 'They rarely do.'];
 
 /**
  * From thesis[1] — kept as structured rows rather than one paragraph so each
  * competitor type can be read, and hovered, on its own.
  */
+/**
+ * This used to name four competitor categories and dismiss each one. Partners
+ * are the majority of the work, so the site was insulting its own channel.
+ *
+ * The structural argument survives without the insult: these are four
+ * disciplines that have to meet, and the seam between them is the problem —
+ * which is a statement about org charts, not about anyone's competence.
+ */
 const FOUR = [
-  { who: 'The big SI firms', miss: 'compete on hours, not architecture.' },
-  { who: 'The strategy houses', miss: 'make decks.' },
-  { who: 'The pure-play AI shops', miss: "don't know how to ship inside an enterprise estate." },
-  { who: 'The CX studios', miss: "don't know what an iFlow is." },
+  { who: 'The platform team', miss: 'owns the estate, and stops at the integration boundary.' },
+  { who: 'The strategy work', miss: 'ends at the recommendation, before anything has to run.' },
+  { who: 'The AI team', miss: 'builds beside the estate rather than inside it.' },
+  { who: 'The experience team', miss: 'designs the journey, not the system that has to carry it.' },
 ];
 
 const GapHero: React.FC = () => (
@@ -44,9 +52,12 @@ const GapHero: React.FC = () => (
         ))}
       </h1>
 
-      <p className="vn-ph__beat">Varahi exists in the gap.</p>
+      <p className="vn-ph__beat">We work in the seams.</p>
 
-      <p className="vn-ph__support">{thesis[0]}</p>
+      <p className="vn-ph__support">
+        {thesis[0]} The gap is not a shortage of skill in any one of them &mdash; it is that almost
+        nobody is accountable for what happens between them.
+      </p>
 
       <div className="vn-ph__four">
         {FOUR.map((row) => (

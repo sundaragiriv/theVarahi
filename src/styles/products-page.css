@@ -1,0 +1,398 @@
+/* ============================================================================
+   PRODUCTS — the portfolio.
+
+   The device that carries this page is the status chip. Three of the twelve
+   items are not built yet and say so on the card, in the same typeface and at
+   the same size as the ones that are. A portfolio where everything claims to be
+   shipping is the fastest way to lose a serious buyer, and admitting what is
+   still in development is what makes the "available" ones believable.
+
+   Turmeric stays reserved for a live deadline — here, the two Commerce items.
+   ========================================================================= */
+
+.vn-pp__hero {
+  padding: calc(var(--vn-nav-h) + clamp(2.5rem, 8vh, 5rem)) 0 clamp(2rem, 6vh, 3rem);
+  border-bottom: 1px solid var(--vn-line);
+}
+
+.vn-pp__kicker {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin: 0 0 1.2rem;
+  color: var(--vn-muted);
+  font-family: var(--vn-font-mono);
+  font-size: 0.61rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.vn-pp__kicker::before {
+  content: "";
+  width: 42px;
+  height: 1px;
+  background: var(--vn-gold);
+}
+
+.vn-pp__h1 {
+  margin: 0;
+  max-width: 17ch;
+  font-size: clamp(2.4rem, 5.8vw, 4.8rem);
+  font-weight: var(--vn-display-weight);
+  line-height: 0.97;
+  letter-spacing: -0.034em;
+}
+
+.vn-pp__lede {
+  max-width: 60ch;
+  margin: clamp(1.2rem, 3vh, 1.9rem) 0 0;
+  color: var(--vn-muted);
+  font-size: clamp(1rem, 1.3vw, 1.14rem);
+  line-height: 1.68;
+}
+
+/* ---------------------------------------------------------------------------
+   TIER JUMP
+   ------------------------------------------------------------------------ */
+.vn-pp__jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: clamp(1.6rem, 4vh, 2.2rem);
+}
+
+.vn-pp__jumpLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--vn-line);
+  border-radius: 999px;
+  color: var(--vn-ink);
+  font-family: var(--vn-font-display);
+  font-size: 0.92rem;
+  font-weight: 500;
+  transition: border-color 260ms cubic-bezier(0.22, 1, 0.36, 1),
+              background 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.vn-pp__jumpLink:hover,
+.vn-pp__jumpLink:focus-visible {
+  border-color: rgba(var(--vn-accent-rgb), 0.4);
+  background: rgba(var(--vn-accent-rgb), 0.08);
+}
+
+.vn-pp__jumpLink span {
+  color: var(--vn-teal);
+  font-family: var(--vn-font-mono);
+  font-size: 0.59rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------------------------------------------------------------------------
+   TIERS
+   ------------------------------------------------------------------------ */
+.vn-pp__tier {
+  scroll-margin-top: calc(var(--vn-nav-h) + 1rem);
+}
+
+.vn-pp__tierHead {
+  margin-bottom: 1.6rem;
+}
+
+.vn-pp__tierHead h2 {
+  margin: 0;
+  font-size: clamp(1.6rem, 3.2vw, 2.4rem);
+  font-weight: var(--vn-display-weight);
+  letter-spacing: -0.022em;
+}
+
+.vn-pp__tierHead p {
+  max-width: 62ch;
+  margin: 0.6rem 0 0;
+  color: var(--vn-muted);
+  font-size: 0.98rem;
+  line-height: 1.66;
+}
+
+/* ---------------------------------------------------------------------------
+   CARDS
+   ------------------------------------------------------------------------ */
+.vn-pp__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+  gap: 1px;
+  border: 1px solid var(--vn-line);
+  background: var(--vn-line);
+}
+
+.vn-pp__card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 1.6rem 1.5rem 1.7rem;
+  background: var(--vn-paper);
+  color: var(--vn-ink);
+  transition: background 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.vn-pp__card--link:hover,
+.vn-pp__card--link:focus-visible {
+  background: var(--vn-paper-2);
+}
+
+.vn-pp__top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.vn-pp__status {
+  display: inline-block;
+  padding: 0.18rem 0.6rem;
+  border: 1px solid var(--vn-line);
+  border-radius: 999px;
+  color: var(--vn-muted);
+  font-family: var(--vn-font-mono);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.vn-pp__status--available {
+  border-color: rgba(var(--vn-accent-rgb), 0.45);
+  color: var(--vn-teal);
+}
+
+.vn-pp__status--building,
+.vn-pp__status--planned {
+  border-style: dashed;
+}
+
+.vn-pp__urgent {
+  display: inline-block;
+  padding: 0.18rem 0.6rem;
+  border: 1px solid rgba(var(--vn-gold-rgb), 0.55);
+  border-radius: 999px;
+  background: rgba(var(--vn-gold-rgb), 0.12);
+  color: var(--vn-gold);
+  font-family: var(--vn-font-mono);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.vn-pp__card h3 {
+  margin: 0;
+  font-family: var(--vn-font-display);
+  font-size: clamp(1.35rem, 2.4vw, 1.7rem);
+  font-weight: var(--vn-display-weight);
+  line-height: 1.1;
+  letter-spacing: -0.018em;
+}
+
+.vn-pp__line {
+  margin: 0.6rem 0 0;
+  color: var(--vn-ink);
+  font-size: 0.99rem;
+  line-height: 1.55;
+}
+
+.vn-pp__who {
+  margin: 0.9rem 0 0;
+  padding: 0.7rem 0;
+  border-top: 1px solid var(--vn-line);
+  border-bottom: 1px solid var(--vn-line);
+  color: var(--vn-muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.vn-pp__who span {
+  display: block;
+  margin-bottom: 0.15rem;
+  color: var(--vn-muted);
+  font-family: var(--vn-font-mono);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+.vn-pp__detail {
+  margin: 0.9rem 0 0;
+  color: var(--vn-muted);
+  font-size: 0.92rem;
+  line-height: 1.64;
+}
+
+.vn-pp__facts {
+  display: grid;
+  /* fill the strip: an empty cell would show the hairline colour as a block */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
+  gap: 1px;
+  margin: 1.2rem 0 0;
+  border: 1px solid var(--vn-line);
+  background: var(--vn-line);
+}
+
+.vn-pp__facts span {
+  display: block;
+  padding: 0.65rem 0.7rem;
+  background: var(--vn-paper);
+}
+
+.vn-pp__card--link:hover .vn-pp__facts span {
+  background: var(--vn-paper-2);
+}
+
+.vn-pp__facts small {
+  display: block;
+  color: var(--vn-muted);
+  font-family: var(--vn-font-mono);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.vn-pp__facts b {
+  display: block;
+  margin-top: 0.15rem;
+  font-family: var(--vn-font-display);
+  font-size: 0.98rem;
+  font-weight: 500;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.vn-pp__more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding-top: 1.2rem;
+  color: var(--vn-teal);
+  font-family: var(--vn-font-display);
+  font-size: 0.94rem;
+  font-weight: 600;
+}
+
+.vn-pp__more svg {
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.vn-pp__card--link:hover .vn-pp__more svg {
+  transform: translateX(4px);
+}
+
+/* ---------------------------------------------------------------------------
+   METHOD + CTA
+   ------------------------------------------------------------------------ */
+.vn-pp__method {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem 3rem;
+}
+
+.vn-pp__method h2 {
+  margin: 0.5rem 0 0;
+  max-width: 22ch;
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  font-weight: var(--vn-display-weight);
+  letter-spacing: -0.02em;
+}
+
+.vn-pp__method p {
+  max-width: 58ch;
+  margin: 0.9rem 0 0;
+  color: var(--vn-muted);
+  line-height: 1.7;
+}
+
+.vn-pp__cta {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.9rem 1.5rem;
+  border-radius: 999px;
+  background: var(--vn-teal-fill);
+  color: #fff;
+  font-family: var(--vn-font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  overflow: hidden;
+  white-space: nowrap;
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.vn-pp__cta::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, 0.26) 50%, transparent 70%);
+  transform: translateX(-110%);
+  transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.vn-pp__cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 38px rgba(var(--vn-accent-rgb), 0.38);
+}
+
+.vn-pp__cta:hover::before { transform: translateX(110%); }
+.vn-pp__cta span, .vn-pp__cta svg { position: relative; z-index: 1; }
+.vn-pp__cta svg { transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1); }
+.vn-pp__cta:hover svg { transform: translateX(4px); }
+
+@media (max-width: 520px) {
+  .vn-pp__facts { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vn-pp__card, .vn-pp__cta, .vn-pp__cta::before, .vn-pp__jumpLink { transition-duration: 1ms; }
+}
+
+/* ---------------------------------------------------------------------------
+   PRACTICE HERO — live pattern art on the right, fading into the night
+   behind the words. Each practice has its own pattern (data/solutions.ts).
+   ------------------------------------------------------------------------ */
+.vn-pp__hero--art {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.vn-pp__hero-art {
+  position: absolute;
+  inset: 0 0 0 38%;
+  z-index: -1;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 45%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 45%);
+  opacity: 0.9;
+}
+.vn-pp__hero--art .vn-pp__lede { color: rgba(var(--vn-ink-rgb), 0.74); }
+
+@media (max-width: 760px) {
+  .vn-pp__hero-art {
+    inset: 0;
+    opacity: 0.35;
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 85%);
+    mask-image: linear-gradient(180deg, #000 0%, transparent 85%);
+  }
+}
+
+/* Practices always have four areas: two by two, never three and an orphan. */
+.vn-pp__grid--areas {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr));
+}

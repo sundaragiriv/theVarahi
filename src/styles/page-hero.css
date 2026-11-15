@@ -32,9 +32,9 @@
   margin: 0 0 clamp(1.1rem, 2.6vh, 1.8rem);
   color: var(--vn-muted);
   font-family: var(--vn-font-mono);
-  font-size: 0.76rem;
+  font-size: 0.61rem;
   font-weight: 500;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 
@@ -158,13 +158,16 @@
 /* ---------------------------------------------------------------------------
    APPROACH — the hero holds the top, the tail figure owns the bottom.
    ------------------------------------------------------------------------ */
+/* Tightened: the old value left a visible hole between the header and the
+   eyebrow. The figure is in flow now, so the stage does not reserve space. */
 .vn-ph--form {
   justify-content: flex-start;
-  padding-top: calc(var(--vn-nav-h) + clamp(2rem, 7vh, 5rem));
+  padding-top: calc(var(--vn-nav-h) + clamp(1.2rem, 4vh, 2.6rem));
+  padding-bottom: clamp(1.5rem, 4vh, 2.5rem);
 }
 
 .vn-ph--form .vn-ph__stage {
-  padding-bottom: clamp(9rem, 24vh, 15rem);
+  padding-bottom: clamp(1.5rem, 4vh, 2.5rem);
 }
 
 .vn-ph__word {
@@ -185,7 +188,7 @@
     grid-template-columns: 1fr;
   }
   .vn-ph--form .vn-ph__stage {
-    padding-bottom: clamp(7rem, 22vh, 11rem);
+    padding-bottom: 1.5rem;
   }
 }
 

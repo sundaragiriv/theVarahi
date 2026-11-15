@@ -1,0 +1,450 @@
+/* ============================================================================
+   MEGA MENU — the panels under the header (rebuild/components/MegaMenu.tsx).
+
+   One elevated surface, never a list in a box. Each panel leads with a
+   feature: a live piece of pattern art and a sentence, so that pointing at a
+   word in the nav already tells you something.
+   ========================================================================= */
+
+/* --- triggers: buttons that look like the nav links they sit beside ----- */
+.vn-header--fluid .vn-nav .vn-nav__trigger {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.5rem 0.6rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--vn-muted);
+  font-family: var(--vn-font-mono);
+  font-size: 0.62rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color var(--vn-nav-t-fast) var(--vn-nav-ease);
+}
+.vn-header--fluid .vn-nav .vn-nav__trigger:hover,
+.vn-header--fluid .vn-nav .vn-nav__trigger:focus-visible,
+.vn-header--fluid .vn-nav .vn-nav__trigger.active,
+.vn-header--fluid .vn-nav .vn-nav__trigger[aria-expanded="true"] {
+  color: var(--vn-ink);
+}
+.vn-nav__chev {
+  opacity: 0.6;
+  transition: transform 300ms var(--vn-nav-ease), opacity 200ms;
+}
+.vn-nav__trigger[aria-expanded="true"] .vn-nav__chev {
+  transform: rotate(180deg);
+  opacity: 1;
+}
+
+/* the nav gets a little more room now that it has five items, not six */
+.vn-header--fluid .vn-nav a,
+.vn-header--fluid .vn-nav .vn-nav__trigger {
+  font-size: 0.64rem;
+  padding: 0.52rem 0.8rem;
+}
+
+/* --- placement ------------------------------------------------------------ */
+.vn-mega__anchor {
+  position: relative;
+  height: 0;
+}
+.vn-mega {
+  position: absolute;
+  top: 0.4rem;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  transform-origin: 50% 0;
+}
+.vn-mega__panel {
+  max-height: calc(100svh - var(--vn-nav-h) - 2rem);
+  overflow: hidden auto;
+  padding: 1.1rem;
+  border: 1px solid rgba(var(--vn-ink-rgb), 0.1);
+  border-radius: 22px;
+  background: rgba(var(--vn-surface-rgb), 0.92);
+  -webkit-backdrop-filter: blur(24px) saturate(1.4);
+  backdrop-filter: blur(24px) saturate(1.4);
+  box-shadow:
+    0 30px 80px rgba(3, 6, 16, 0.6),
+    inset 0 1px 0 rgba(var(--vn-ink-rgb), 0.06);
+}
+
+.vn-mega-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 89;
+  background: rgba(var(--vn-paper-rgb), 0.55);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+}
+
+@media (max-width: 980px) {
+  .vn-mega__anchor,
+  .vn-mega-veil {
+    display: none;
+  }
+}
+
+/* --- shared pieces ------------------------------------------------------- */
+.vn-mega__grid {
+  display: grid;
+  gap: 1.1rem;
+}
+.vn-mega__grid--solutions { grid-template-columns: 1.15fr 1fr 0.85fr; }
+.vn-mega__grid--three { grid-template-columns: repeat(3, 1fr); }
+.vn-mega__grid--products { grid-template-columns: 1fr 1.35fr; }
+.vn-mega__grid--work { grid-template-columns: 1.4fr 1fr; }
+
+.vn-mega__col {
+  display: flex;
+  flex-direction: column;
+  padding: 0.5rem 0.4rem;
+}
+
+.vn-mega__label {
+  margin: 0 0 0.7rem;
+  color: var(--vn-muted);
+  font-family: var(--vn-font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.vn-mega__label:not(:first-child) { margin-top: 1.3rem; }
+
+.vn-mega__title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  color: var(--vn-ink);
+  font-family: var(--vn-font-display);
+  font-size: 1.2rem;
+  font-weight: var(--vn-display-weight);
+}
+
+.vn-mega__links {
+  display: grid;
+  gap: 0.1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.vn-mega__links a {
+  display: block;
+  padding: 0.42rem 0;
+  color: rgba(var(--vn-ink-rgb), 0.82);
+  font-size: 0.92rem;
+  line-height: 1.35;
+  transition: color 180ms, transform 240ms var(--vn-nav-ease);
+}
+.vn-mega__links a:hover,
+.vn-mega__links a:focus-visible {
+  color: var(--vn-teal);
+  transform: translateX(3px);
+}
+
+.vn-mega__all,
+.vn-mega__go {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: auto;
+  padding-top: 1rem;
+  color: var(--vn-teal);
+  font-family: var(--vn-font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.vn-mega__all svg,
+.vn-mega__go svg { transition: transform 240ms var(--vn-nav-ease); }
+.vn-mega__all:hover svg,
+.vn-mega__feature:hover .vn-mega__go svg { transform: translateX(4px); }
+
+/* --- the feature card: art behind, sentence in front -------------------- */
+.vn-mega__feature {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 330px;
+  overflow: hidden;
+  border: 1px solid var(--vn-line);
+  border-radius: 16px;
+  background: var(--vn-paper);
+  isolation: isolate;
+}
+.vn-mega__feature-art,
+.vn-mega__feature-layer {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+/* night pooled at the bottom so the sentence always sits on navy */
+.vn-mega__feature::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(0deg, rgba(var(--vn-paper-rgb), 0.96) 0%, rgba(var(--vn-paper-rgb), 0.78) 42%, rgba(var(--vn-paper-rgb), 0) 75%);
+  pointer-events: none;
+}
+.vn-mega__feature-copy {
+  padding: 1.3rem 1.3rem 1.2rem;
+}
+.vn-mega__said {
+  margin: 0 0 0.5rem;
+  color: var(--vn-ink);
+  font-family: var(--vn-font-display);
+  font-size: 1.35rem;
+  font-weight: var(--vn-display-weight);
+  line-height: 1.2;
+}
+.vn-mega__answer {
+  margin: 0;
+  color: rgba(var(--vn-ink-rgb), 0.74);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+.vn-mega__feature .vn-mega__label { margin-bottom: 0.5rem; color: var(--vn-gold); }
+
+/* --- Solutions: the problem list drives the preview --------------------- */
+.vn-mega__problems {
+  display: grid;
+  gap: 0.15rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.vn-mega__problems a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: 10px;
+  color: rgba(var(--vn-ink-rgb), 0.78);
+  font-size: 0.95rem;
+  transition: background 200ms, color 200ms;
+}
+.vn-mega__problems a svg {
+  flex: none;
+  color: var(--vn-teal);
+  opacity: 0;
+  transform: translateX(-6px);
+  transition: opacity 200ms, transform 260ms var(--vn-nav-ease);
+}
+.vn-mega__problems a.is-lit,
+.vn-mega__problems a:focus-visible {
+  background: rgba(var(--vn-accent-rgb), 0.14);
+  color: var(--vn-ink);
+}
+.vn-mega__problems a.is-lit svg,
+.vn-mega__problems a:focus-visible svg {
+  opacity: 1;
+  transform: none;
+}
+
+/* --- Practices ---------------------------------------------------------- */
+.vn-mega__practice {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.vn-mega__practice-head {
+  display: block;
+  padding-bottom: 0.4rem;
+}
+.vn-mega__practice-art {
+  position: relative;
+  height: 128px;
+  margin-bottom: 0.9rem;
+  overflow: hidden;
+  border: 1px solid var(--vn-line);
+  border-radius: 14px;
+  background: var(--vn-paper);
+  transition: border-color 240ms;
+}
+.vn-mega__practice-head:hover .vn-mega__practice-art,
+.vn-mega__practice-head:focus-visible .vn-mega__practice-art {
+  border-color: rgba(var(--vn-accent-rgb), 0.6);
+}
+.vn-mega__practice-head .vn-mega__label { margin-bottom: 0.3rem; }
+.vn-mega__practice-head svg {
+  color: var(--vn-teal);
+  transition: transform 240ms var(--vn-nav-ease);
+}
+.vn-mega__practice-head:hover .vn-mega__title svg { transform: translate(2px, -2px); }
+.vn-mega__practice .vn-mega__links a { font-size: 0.88rem; }
+
+.vn-mega__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1.6rem;
+  margin-top: 1rem;
+  padding: 1rem 0.4rem 0.2rem;
+  border-top: 1px solid var(--vn-line);
+}
+.vn-mega__foot a {
+  color: var(--vn-muted);
+  font-family: var(--vn-font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: color 180ms;
+}
+.vn-mega__foot a:hover { color: var(--vn-ink); }
+.vn-mega__foot .vn-mega__flag {
+  margin-left: auto;
+  color: var(--vn-gold);
+}
+
+/* --- Products ----------------------------------------------------------- */
+.vn-mega__tiers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+.vn-mega__tier {
+  display: block;
+  padding: 1rem 1.05rem;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  transition: background 220ms, border-color 220ms;
+}
+.vn-mega__tier:hover,
+.vn-mega__tier:focus-visible {
+  border-color: var(--vn-line);
+  background: rgba(var(--vn-accent-rgb), 0.08);
+}
+.vn-mega__count {
+  color: var(--vn-gold);
+  font-family: var(--vn-font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+}
+.vn-mega__blurb {
+  margin: 0.45rem 0 0;
+  color: rgba(var(--vn-ink-rgb), 0.66);
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+
+/* --- Workbench: the figure leads every row ------------------------------ */
+.vn-mega__cases {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.vn-mega__cases a {
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.85rem 0.9rem;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  transition: background 220ms, border-color 220ms;
+}
+.vn-mega__cases a:hover,
+.vn-mega__cases a:focus-visible {
+  border-color: var(--vn-line);
+  background: rgba(var(--vn-accent-rgb), 0.08);
+}
+.vn-mega__cases b {
+  color: var(--vn-gold);
+  font-family: var(--vn-font-display);
+  font-size: 1.25rem;
+  font-weight: var(--vn-display-weight);
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+.vn-mega__cases span {
+  color: var(--vn-muted);
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+.vn-mega__cases em {
+  display: block;
+  color: var(--vn-ink);
+  font-style: normal;
+}
+.vn-mega__links--long a { font-size: 0.88rem; }
+
+@media (max-width: 1180px) {
+  .vn-mega__grid--solutions { grid-template-columns: 1fr 1fr; }
+  .vn-mega__grid--solutions > .vn-mega__col:last-child { display: none; }
+}
+
+/* --- mobile sheet: grouped, collapsible --------------------------------- */
+.vn-mobile-groups .vn-mobile-group {
+  border-bottom: 1px solid var(--vn-line);
+}
+.vn-mobile-group__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 48px;
+  padding: 0.6rem 0.82rem;
+  border: 0;
+  background: transparent;
+  color: var(--vn-ink);
+  font-family: var(--vn-font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.vn-mobile-group__head svg { transition: transform 300ms var(--vn-nav-ease); }
+.vn-mobile-group[data-open="true"] .vn-mobile-group__head svg { transform: rotate(180deg); }
+.vn-mobile-group__body {
+  overflow: hidden;
+}
+.vn-mobile-menu .vn-mobile-group__body a {
+  display: block;
+  padding: 0.7rem 0.82rem 0.7rem 1.4rem;
+  color: rgba(var(--vn-ink-rgb), 0.8);
+  font-family: var(--vn-font-body);
+  font-size: 0.95rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vn-nav__chev,
+  .vn-mega__links a,
+  .vn-mega__problems a svg { transition: none; }
+}
+
+/* the two plain links in the sheet read as group heads, not as small print */
+.vn-mobile-menu .vn-mobile-groups > a {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0.6rem 0.82rem;
+  border-bottom: 1px solid var(--vn-line);
+  border-radius: 0;
+  color: var(--vn-ink);
+  font-family: var(--vn-font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.vn-mobile-menu .vn-mobile-groups > a:last-child {
+  margin-top: 0.8rem;
+  justify-content: center;
+  border: 0;
+  border-radius: 999px;
+  background: var(--vn-teal-fill);
+  color: #fff;
+}

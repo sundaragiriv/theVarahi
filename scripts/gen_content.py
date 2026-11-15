@@ -142,19 +142,26 @@ BASE = "https://thevarahi.com"
 # /services/* etc. redirects.
 STATIC_ROUTES = [
     ("/", "1.0", "weekly"),
+    ("/solutions", "0.9", "monthly"),
     ("/practice", "0.9", "monthly"),
-    ("/sap", "0.9", "monthly"),
-    ("/ai", "0.9", "monthly"),
-    ("/cx", "0.9", "monthly"),
+    ("/sap-practice", "0.9", "monthly"),
+    ("/sap-ai", "0.9", "monthly"),
+    ("/agentic-ai", "0.9", "monthly"),
+    ("/products", "0.8", "monthly"),
+    ("/sap-commerce-upgrade", "0.8", "monthly"),
     ("/approach", "0.8", "monthly"),
     ("/our-thinking", "0.8", "weekly"),
     ("/about", "0.7", "monthly"),
     ("/engage", "0.6", "monthly"),
 ]
 
+# Bump when the static pages change; lastmod for them is the later of this
+# and the newest article.
+SITE_UPDATED = "2026-11-15"
+
 def write_sitemap(insights, work):
     out = os.path.join(ROOT, "public", "sitemap.xml")
-    today = max([i["pubDate"] for i in insights + work] + ["2026-07-13"])
+    today = max([i["pubDate"] for i in insights + work] + [SITE_UPDATED])
     rows = []
     for path, prio, freq in STATIC_ROUTES:
         rows.append(

@@ -45,9 +45,12 @@
 .vn-oneteam__plate--gold   { background: rgba(var(--vn-gold-rgb), 0.3); }
 
 /* Dark mode needs a touch more value or the plates disappear into the paper. */
-html[data-theme='dark'] .vn-oneteam__plate--accent { background: rgba(var(--vn-accent-rgb), 0.38); }
-html[data-theme='dark'] .vn-oneteam__plate--violet { background: rgba(var(--vn-violet-rgb), 0.34); }
-html[data-theme='dark'] .vn-oneteam__plate--gold   { background: rgba(var(--vn-gold-rgb), 0.28); }
+/* was dark-only; dark is now the only mode */
+.vn-oneteam__plate--accent { background: rgba(var(--vn-accent-rgb), 0.38); }
+/* was dark-only; dark is now the only mode */
+.vn-oneteam__plate--violet { background: rgba(var(--vn-violet-rgb), 0.34); }
+/* was dark-only; dark is now the only mode */
+.vn-oneteam__plate--gold   { background: rgba(var(--vn-gold-rgb), 0.28); }
 
 /* ---------------------------------------------------------------------------
    THE WORDS
@@ -74,7 +77,7 @@ html[data-theme='dark'] .vn-oneteam__plate--gold   { background: rgba(var(--vn-g
   margin-top: 1.7rem;
   padding: 0.85rem 1.5rem;
   border-radius: 999px;
-  background: var(--vn-teal);
+  background: var(--vn-teal-fill);
   color: #fff;
   font-family: var(--vn-font-display);
   font-size: 1rem;

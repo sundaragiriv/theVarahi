@@ -27,7 +27,8 @@
 /* Light mode needs the colour pulled right back or type loses its ground.
    Dark mode can carry the full value. */
 .vn-orbs__o { opacity: 0.4; }
-html[data-theme='dark'] .vn-orbs__o { opacity: 1; }
+/* was dark-only; dark is now the only mode */
+.vn-orbs__o { opacity: 1; }
 
 @keyframes vnOrbA {
   0%, 100% { transform: translate3d(0, 0, 0) scale(1); }

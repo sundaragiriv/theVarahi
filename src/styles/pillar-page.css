@@ -1,0 +1,194 @@
+/* ============================================================================
+   PILLAR — the decision leads, the inventory follows.
+
+   The old page ran five lists of nouns in sequence: signal chips, a "what you
+   leave with" panel, an owns list, the deliverables again in full, and a list
+   of the kinds of proof we would show. That is why the hero read as the same
+   thing as the section beneath it — they were the same thing, twice.
+
+   Now the page opens on the four decisions the buyer is stuck on, takes a
+   position on each, and links to where we argue it. Capability appears once,
+   at the bottom, marked as reference.
+   ========================================================================= */
+
+.vn-layer-hero {
+  padding: calc(var(--vn-nav-h) + clamp(2.5rem, 9vh, 5.5rem)) 0 clamp(2rem, 6vh, 3.5rem);
+}
+
+.vn-layer-hero__title {
+  margin: 0.7rem 0 0;
+  font-size: clamp(3.4rem, 11vw, 8rem);
+  font-weight: var(--vn-display-weight);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+}
+
+.vn-layer-hero__lede {
+  max-width: 56ch;
+  margin: clamp(1.2rem, 3vh, 1.9rem) 0 0;
+  color: var(--vn-muted);
+  font-size: clamp(1.02rem, 1.4vw, 1.22rem);
+  line-height: 1.64;
+}
+
+/* ---------------------------------------------------------------------------
+   DECISIONS — the lead section
+   ------------------------------------------------------------------------ */
+.vn-dec__head {
+  margin: 0.6rem 0 0;
+  max-width: 24ch;
+  font-size: clamp(1.7rem, 3.4vw, 2.6rem);
+  font-weight: var(--vn-display-weight);
+  letter-spacing: -0.022em;
+}
+
+.vn-dec {
+  margin-top: clamp(2rem, 5vh, 2.8rem);
+  border-top: 1px solid var(--vn-line);
+}
+
+.vn-dec__item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 3.2rem minmax(0, 1fr);
+  gap: 1.4rem;
+  padding: clamp(1.4rem, 3.5vh, 2rem) 0 clamp(1.4rem, 3.5vh, 2rem) 1.4rem;
+  border-bottom: 1px solid var(--vn-line);
+  transition: padding-left 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.vn-dec__item::before {
+  content: "";
+  position: absolute;
+  top: clamp(1.4rem, 3.5vh, 2rem);
+  bottom: clamp(1.4rem, 3.5vh, 2rem);
+  left: 0;
+  width: 2px;
+  background: var(--vn-teal-fill);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 460ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.vn-dec__item:hover {
+  padding-left: 2rem;
+}
+
+.vn-dec__item:hover::before {
+  transform: scaleY(1);
+}
+
+.vn-dec__n {
+  color: var(--vn-teal);
+  font-family: var(--vn-font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  font-variant-numeric: tabular-nums;
+  padding-top: 0.35rem;
+}
+
+.vn-dec__body h3 {
+  margin: 0;
+  max-width: 26ch;
+  font-size: clamp(1.3rem, 2.6vw, 1.95rem);
+  font-weight: var(--vn-display-weight);
+  line-height: 1.1;
+  letter-spacing: -0.018em;
+}
+
+.vn-dec__body p {
+  max-width: 62ch;
+  margin: 0.75rem 0 0;
+  color: var(--vn-muted);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.vn-dec__read {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  padding-bottom: 0.3rem;
+  border-bottom: 1px solid var(--vn-teal);
+  color: var(--vn-ink);
+  font-family: var(--vn-font-display);
+  font-size: 0.94rem;
+  font-weight: 600;
+}
+
+.vn-dec__read svg {
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.vn-dec__read:hover svg,
+.vn-dec__read:focus-visible svg {
+  transform: translateX(4px);
+}
+
+/* ---------------------------------------------------------------------------
+   REFERENCE — capability, once, and visibly demoted.
+   ------------------------------------------------------------------------ */
+.vn-ref {
+  display: grid;
+  grid-template-columns: minmax(0, 0.62fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 5vw, 4rem);
+  align-items: start;
+}
+
+.vn-ref__head {
+  margin: 0.5rem 0 0;
+  font-size: clamp(1.45rem, 2.8vw, 2.1rem);
+  font-weight: var(--vn-display-weight);
+  letter-spacing: -0.02em;
+}
+
+.vn-ref__cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 1.5rem 2.5rem;
+}
+
+.vn-ref__label {
+  margin: 0 0 0.7rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--vn-line);
+  color: var(--vn-muted);
+  font-family: var(--vn-font-mono);
+  font-size: 0.58rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.vn-ref__cols ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vn-ref__cols li {
+  padding: 0.4rem 0;
+  color: var(--vn-muted);
+  font-size: 0.94rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 860px) {
+  .vn-ref {
+    grid-template-columns: 1fr;
+  }
+  .vn-dec__item {
+    grid-template-columns: 2.4rem minmax(0, 1fr);
+    gap: 0.9rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vn-dec__item,
+  .vn-dec__item::before,
+  .vn-dec__read svg {
+    transition-duration: 1ms;
+  }
+}

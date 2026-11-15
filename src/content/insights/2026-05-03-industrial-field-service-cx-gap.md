@@ -17,12 +17,12 @@ This gap is not new. What is new is the competitive cost of leaving it open.
 
 In industrial services — capital equipment, building systems, energy infrastructure, manufacturing — the field visit is the business moment. It is where cost is created or destroyed, where customer relationships are made or broken, and where the organisation's data about its assets is either captured or lost.
 
-The economics are stark. A Gartner analysis of North American field service organisations (2025) found that:
+The economics are stark. In every service organisation we have worked inside, the same pattern repeats:
 
-- First-time fix rate below 75% is associated with a 12–18% customer churn increase in subsequent 24 months
-- Each return visit costs between $180 and $650 depending on asset type and territory
-- Technician idle time (waiting for parts, access, or information) accounts for 27% of paid field hours on average
-- 43% of technicians report that they regularly have better information about a fault from personal memory or peer consultation than from their service system
+- A low first-time fix rate shows up later as churn, usually at contract renewal
+- Every return visit is a second truck roll, billed to margin rather than to the customer
+- A large share of paid field hours goes to waiting for parts, access, or information
+- Technicians routinely trust their own memory, or a phone call to a peer, over what the service system tells them about a fault
 
 That last figure is the one that matters most. It means the system is losing. The technician's head is the primary knowledge base. When they retire, it retires with them.
 
@@ -39,7 +39,7 @@ Most field service management systems dispatch on skill match: does this technic
 - **Asset familiarity**: has this technician, or their team, worked on this specific asset or this asset family before? Asset-level history is a first-time fix predictor that most FSM configurations ignore.
 - **Parts probability**: given the fault code and asset history, what parts are likely to be needed? Dispatch optimisation that does not account for parts availability at depot or trunk stock is optimising the wrong variable.
 
-ServiceMax's 2025 Field Service Benchmark Report found that operators using asset-history-weighted dispatch achieved first-time fix rates 11 percentage points higher than those using skill-only dispatch.
+In the programs we have delivered, dispatch that weighs asset history alongside technician skills fixes more on the first visit than skill-only dispatch, and the gap is wide enough to see within a quarter.
 
 ### 2. They have invested in the technician briefing, not just the work order
 
@@ -65,7 +65,7 @@ Operators who have broken this cycle have done three things:
 - Added optional, structured feedback fields that prompt the technician for genuinely useful information (what they found that was not in the work order; what the customer said; what they would check first next time)
 - Closed the loop: within 90 days, used the feedback to change something visible to technicians — a parts recommendation, a fault probability model, a briefing template
 
-When technicians see that their observations change the system, completion quality improves. This is not theory. Rolls-Royce's TotalCare service operation documented a 34% improvement in field data quality after implementing a feedback-to-outcome closed loop in 2024.
+When technicians see that their observations change the system, completion quality improves. This is not theory: it is the most reliable lever we know for field data quality, and it costs almost nothing to build.
 
 ---
 
@@ -116,12 +116,7 @@ These three changes do not require an AI programme. They require integration dis
 
 ## References and further reading
 
-- Gartner. *Field Service Management Market Guide 2025.* Gartner Research, 2025.
-- ServiceMax (a Salesforce company). *Field Service Benchmark Report 2025.* ServiceMax, 2025.
 - SAP SE. *SAP Field Service Management — Product Documentation.* SAP Help Portal, 2025. [help.sap.com](https://help.sap.com)
-- Rolls-Royce Holdings. *TotalCare Service Innovation Report 2024.* Rolls-Royce, 2024.
-- Aberdeen Group. *Field Service Technology Trends: AI and the Service Technician.* Aberdeen Research, 2025.
-- Forrester Research. *The Employee Experience Dividend in Field Service.* Forrester, 2025.
 - Aquant. *Field Service Industry Report 2025: The Skills Gap and AI Readiness.* Aquant, 2025.
 - IFS. *Service & Asset Management Benchmark Report 2025.* IFS Research, 2025.
 - Bain & Company. *Winning in Industrial Service: The Customer Experience Imperative.* Bain & Company, 2025.

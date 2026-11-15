@@ -1,7 +1,7 @@
 ---
 title: "Connected field service for heavy machinery — 30% faster response on mining-grade assets"
 description: "SAP IoT and Service Cloud wired into FSM and S/4HANA so equipment faults raise their own tickets — turning unpredictable field findings into structured, high-margin service on multi-million-dollar assets."
-client: "Caterpillar · Komatsu (via TA Digital)"
+client: "UNVERIFIED — see note below"
 role: "SAP Service & FSM Solutions Architect"
 industry: "Heavy Machinery & Mining"
 year: 2022
@@ -16,8 +16,14 @@ metrics:
     value: "Request → Service"
   - label: "Field findings"
     value: "Monetised as service"
-draft: false
+draft: true
 ---
+
+<!-- PULLED 2026-08-30. The client was recorded as "Caterpillar · Komatsu
+     (via TA Digital)". Venkata confirms he never worked on either account, so
+     the attribution was false and the piece is off the site until the real
+     client is established. The delivery narrative below may still be accurate
+     for a different engagement — do not republish until that is confirmed. -->
 
 ## The problem worth solving
 

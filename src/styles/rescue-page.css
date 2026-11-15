@@ -1,0 +1,528 @@
+/* ============================================================================
+   COMMERCE RESCUE — the CCv2 upgrade page.
+
+   This page has a different job from the rest of the site. Everywhere else we
+   are building a reputation slowly. Here someone is out of support today, is
+   already annoyed, and will decide inside two paragraphs whether the author has
+   actually done this work.
+
+   So: dates first and large, technical density over polish, and the scope
+   exclusions stated as prominently as the inclusions — because on a guaranteed
+   date, what is excluded is the reason the guarantee is real.
+
+   The turmeric is reserved for the deadline that has already passed. It is the
+   only alarming thing on the site and it should be the only thing wearing that
+   colour.
+   ========================================================================= */
+
+.vn-rsc__hero {
+  padding: calc(var(--vn-nav-h) + clamp(2rem, 7vh, 4rem)) 0 clamp(2.5rem, 7vh, 4rem);
+  border-bottom: 1px solid var(--vn-line);
+}
+
+.vn-rsc__kicker {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin: 0 0 1.2rem;
+  color: var(--vn-muted);
+  font-family: var(--vn-font-mono);
+  font-size: 0.61rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.vn-rsc__kicker::before {
+  content: "";
+  width: 42px;
+  height: 1px;
+  background: var(--vn-gold);
+}
+
+.vn-rsc__h1 {
+  margin: 0;
+  max-width: 20ch;
+  font-size: clamp(2.2rem, 5.2vw, 4.4rem);
+  font-weight: var(--vn-display-weight);
+  line-height: 0.98;
+  letter-spacing: -0.032em;
+}
+
+.vn-rsc__lede {
+  max-width: 58ch;
+  margin: clamp(1.2rem, 3vh, 1.9rem) 0 0;
+  color: var(--vn-muted);
+  font-size: clamp(1rem, 1.3vw, 1.15rem);
+  line-height: 1.68;
+}
+
+.vn-rsc__lede b,
+.vn-rsc__who p b {
+  color: var(--vn-ink);
+  font-weight: 600;
+}
+
+/* ---------------------------------------------------------------------------
+   THE DATES — the reason the page exists
+   ------------------------------------------------------------------------ */
+.vn-rsc__dates {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1px;
+  margin-top: clamp(1.8rem, 4vh, 2.6rem);
+  border: 1px solid var(--vn-line);
+  background: var(--vn-line);
+}
+
+.vn-rsc__date {
+  padding: 1.2rem 1.3rem;
+  background: var(--vn-paper);
+}
+
+.vn-rsc__date span {
+  display: block;
+  margin-bottom: 0.35rem;
+  color: var(--vn-muted);
+  font-family: var(--vn-font-mono);
+  font-size: 0.56rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+.vn-rsc__date b {
+  display: block;
+  font-family: var(--vn-font-display);
+  font-size: clamp(1.1rem, 2vw, 1.4rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.vn-rsc__date small {
+  display: block;
+  margin-top: 0.4rem;
+  color: var(--vn-muted);
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+
+/* the two that have already bitten */
+.vn-rsc__date--past,
+.vn-rsc__date--now {
+  background: rgba(var(--vn-gold-rgb), 0.09);
+}
+
+.vn-rsc__date--past span,
+.vn-rsc__date--now span {
+  color: var(--vn-gold);
+}
+
+/* ---------------------------------------------------------------------------
+   ACTIONS
+   ------------------------------------------------------------------------ */
+.vn-rsc__acts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem;
+  margin-top: clamp(1.6rem, 4vh, 2.4rem);
+}
+
+.vn-rsc__cta {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.9rem 1.5rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--vn-teal-fill);
+  color: #fff;
+  font-family: var(--vn-font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.vn-rsc__cta::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, 0.26) 50%, transparent 70%);
+  transform: translateX(-110%);
+  transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.vn-rsc__cta:hover,
+.vn-rsc__cta:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 38px rgba(var(--vn-accent-rgb), 0.38);
+}
+
+.vn-rsc__cta:hover::before { transform: translateX(110%); }
+.vn-rsc__cta span, .vn-rsc__cta svg { position: relative; z-index: 1; }
+.vn-rsc__cta svg { transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1); }
+.vn-rsc__cta:hover svg { transform: translateX(4px); }
+
+.vn-rsc__quiet {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0 0 0.35rem;
+  border: 0;
+  background: none;
+  color: var(--vn-ink);
+  cursor: pointer;
+  font-family: var(--vn-font-display);
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.vn-rsc__quiet::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0.3);
+  transform-origin: left;
+  transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.vn-rsc__quiet:hover::after,
+.vn-rsc__quiet:focus-visible::after { transform: scaleX(1); }
+.vn-rsc__quiet svg { transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1); }
+.vn-rsc__quiet:hover svg { transform: translate(3px, -3px); }
+
+/* ---------------------------------------------------------------------------
+   SHARED HEADS
+   ------------------------------------------------------------------------ */
+.vn-rsc__h2 {
+  margin: 0.6rem 0 0;
+  max-width: 26ch;
+  font-size: clamp(1.6rem, 3.2vw, 2.5rem);
+  font-weight: var(--vn-display-weight);
+  letter-spacing: -0.022em;
+}
+
+.vn-rsc__note {
+  max-width: 64ch;
+  margin: 1.1rem 0 0;
+  color: var(--vn-muted);
+  font-size: 0.98rem;
+  line-height: 1.68;
+}
+
+/* ---------------------------------------------------------------------------
+   WHERE YOU ARE
+   ------------------------------------------------------------------------ */
+.vn-rsc__states {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 1px;
+  margin-top: 1.8rem;
+  border: 1px solid var(--vn-line);
+  background: var(--vn-line);
+}
+
+.vn-rsc__state {
+  padding: 1.4rem 1.3rem;
+  background: var(--vn-paper);
+  border-top: 2px solid transparent;
+}
+
+.vn-rsc__state h3 {
+  margin: 0;
+  font-family: var(--vn-font-display);
+  font-size: 1.16rem;
+  font-weight: 500;
+  line-height: 1.24;
+  letter-spacing: 0.005em;
+}
+
+.vn-rsc__state p {
+  margin: 0.6rem 0 0;
+  color: var(--vn-muted);
+  font-size: 0.93rem;
+  line-height: 1.6;
+}
+
+.vn-rsc__state--out { border-top-color: var(--vn-gold); }
+.vn-rsc__state--hard { border-top-color: var(--vn-teal); }
+.vn-rsc__state--ok { border-top-color: var(--vn-line); }
+
+/* ---------------------------------------------------------------------------
+   THE ARITHMETIC TABLE — the depth section
+   ------------------------------------------------------------------------ */
+.vn-rsc__table {
+  margin-top: 1.8rem;
+  border-top: 1px solid var(--vn-line);
+}
+
+.vn-rsc__tr {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 9rem 9rem;
+  gap: 0.4rem 1.5rem;
+  align-items: start;
+  padding: 1.3rem 0;
+  border-bottom: 1px solid rgba(var(--vn-ink-rgb), 0.06);
+}
+
+.vn-rsc__tr--head {
+  padding: 0 0 0.7rem;
+  border-bottom: 1px solid var(--vn-line);
+  color: var(--vn-muted);
+  font-family: var(--vn-font-mono);
+  font-size: 0.56rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.vn-rsc__phase b {
+  display: block;
+  font-family: var(--vn-font-display);
+  font-size: 1.12rem;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.vn-rsc__phase p {
+  max-width: 58ch;
+  margin: 0.5rem 0 0;
+  color: var(--vn-muted);
+  font-size: 0.92rem;
+  line-height: 1.62;
+}
+
+.vn-rsc__aiTag {
+  display: inline-block;
+  margin-left: 0.6rem;
+  padding: 0.1rem 0.5rem;
+  border: 1px solid rgba(var(--vn-accent-rgb), 0.4);
+  border-radius: 999px;
+  color: var(--vn-teal);
+  font-family: var(--vn-font-mono);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  vertical-align: 2px;
+}
+
+.vn-rsc__num {
+  font-family: var(--vn-font-display);
+  font-size: 1.08rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+}
+
+.vn-rsc__num--was { color: var(--vn-muted); text-decoration: line-through; text-decoration-thickness: 1px; }
+.vn-rsc__num--is { color: var(--vn-teal); }
+
+/* ---------------------------------------------------------------------------
+   GUARANTEE
+   ------------------------------------------------------------------------ */
+.vn-rsc__gtee {
+  display: grid;
+  grid-template-columns: minmax(0, 0.75fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 5vw, 4rem);
+  align-items: start;
+}
+
+.vn-rsc__gtee > div > p {
+  max-width: 44ch;
+  margin: 1rem 0 0;
+  color: var(--vn-muted);
+  line-height: 1.7;
+}
+
+.vn-rsc__terms {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--vn-line);
+  counter-reset: term;
+}
+
+.vn-rsc__terms li {
+  padding: 1.2rem 0;
+  border-bottom: 1px solid var(--vn-line);
+  counter-increment: term;
+}
+
+.vn-rsc__terms b {
+  display: block;
+  font-family: var(--vn-font-display);
+  font-size: 1.15rem;
+  font-weight: 500;
+  letter-spacing: 0.005em;
+}
+
+.vn-rsc__terms b::before {
+  content: counter(term, decimal-leading-zero);
+  margin-right: 0.8rem;
+  color: var(--vn-teal);
+  font-family: var(--vn-font-mono);
+  font-size: 0.59rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+
+.vn-rsc__terms span {
+  display: block;
+  max-width: 58ch;
+  margin-top: 0.5rem;
+  color: var(--vn-muted);
+  font-size: 0.94rem;
+  line-height: 1.66;
+}
+
+/* ---------------------------------------------------------------------------
+   WHO DELIVERS
+   ------------------------------------------------------------------------ */
+.vn-rsc__who {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 5vw, 4rem);
+  align-items: start;
+}
+
+.vn-rsc__who p {
+  max-width: 58ch;
+  margin: 1rem 0 0;
+  color: var(--vn-muted);
+  line-height: 1.72;
+}
+
+.vn-rsc__whoStats {
+  display: grid;
+  gap: 1px;
+  border: 1px solid var(--vn-line);
+  background: var(--vn-line);
+}
+
+.vn-rsc__whoStats span {
+  display: block;
+  padding: 1.1rem 1.2rem;
+  background: var(--vn-paper);
+  color: var(--vn-muted);
+  font-size: 0.86rem;
+}
+
+.vn-rsc__whoStats b {
+  display: block;
+  margin-bottom: 0.15rem;
+  color: var(--vn-ink);
+  font-family: var(--vn-font-display);
+  font-size: 1.6rem;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------------------------------------------------------------------------
+   WHEN NOT TO CALL — the anti-pitch
+   ------------------------------------------------------------------------ */
+.vn-rsc__not {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 1px;
+  margin-top: 1.8rem;
+  border: 1px solid var(--vn-line);
+  background: var(--vn-line);
+}
+
+.vn-rsc__not article { padding: 1.4rem 1.3rem; background: var(--vn-paper); }
+
+.vn-rsc__not b {
+  display: block;
+  font-family: var(--vn-font-display);
+  font-size: 1.14rem;
+  font-weight: 500;
+}
+
+.vn-rsc__not p {
+  margin: 0.55rem 0 0;
+  color: var(--vn-muted);
+  font-size: 0.93rem;
+  line-height: 1.62;
+}
+
+/* ---------------------------------------------------------------------------
+   SCOPE SHEET
+   ------------------------------------------------------------------------ */
+.vn-rsc__scope {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 1px;
+  border: 1px solid var(--vn-line);
+  background: var(--vn-line);
+}
+
+.vn-rsc__scope > div { padding: 1.4rem 1.3rem; background: var(--vn-paper); }
+
+.vn-rsc__scopeLabel {
+  margin: 0 0 0.8rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--vn-line);
+  font-family: var(--vn-font-mono);
+  font-size: 0.58rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.vn-rsc__scopeLabel--in { color: var(--vn-teal); }
+.vn-rsc__scopeLabel--out { color: var(--vn-gold); }
+
+.vn-rsc__scope ul { margin: 0; padding: 0; list-style: none; }
+
+.vn-rsc__scope li {
+  padding: 0.42rem 0;
+  color: var(--vn-muted);
+  font-size: 0.93rem;
+  line-height: 1.5;
+}
+
+.vn-rsc__scopeNote {
+  margin: 1.3rem 0 0;
+  max-width: 62ch;
+  color: var(--vn-muted);
+  font-size: 0.92rem;
+  line-height: 1.66;
+}
+
+/* ---------------------------------------------------------------------------
+   NARROW
+   ------------------------------------------------------------------------ */
+@media (max-width: 900px) {
+  .vn-rsc__gtee,
+  .vn-rsc__who {
+    grid-template-columns: 1fr;
+  }
+
+  .vn-rsc__tr {
+    grid-template-columns: 1fr 6rem;
+  }
+
+  .vn-rsc__tr--head span:nth-child(3) { display: none; }
+  .vn-rsc__num--was { grid-column: 2; }
+  .vn-rsc__num--is { grid-column: 2; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vn-rsc__cta,
+  .vn-rsc__cta::before,
+  .vn-rsc__quiet::after {
+    transition-duration: 1ms;
+  }
+}

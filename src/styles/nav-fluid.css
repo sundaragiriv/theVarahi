@@ -125,12 +125,17 @@
 .vn-header--fluid .vn-nav a {
   position: relative;
   z-index: 1;
-  padding: 0.5rem 0.88rem;
+  padding: 0.5rem 0.6rem;
   border-radius: 999px;
   background: transparent;
   color: var(--vn-muted);
-  font-weight: 500;
-  letter-spacing: 0.012em;
+  /* The label voice: tracking carries it, not weight. 500/0.012em was a
+     Rajdhani setting and fights Martian Mono's own width.
+     Sized for SIX items in a wide monospace — at 0.72rem/0.2em the practice
+     labels ran past the 1180px measure before the mobile breakpoint. */
+  font-size: 0.62rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
   white-space: nowrap;
   transition: color var(--vn-nav-t-fast) var(--vn-nav-ease);
 }
@@ -210,9 +215,9 @@
 .vn-header--fluid .vn-header__cta {
   padding: 0.58rem 1.05rem;
   border-radius: 999px;
-  background: var(--vn-teal);
-  color: #fff;
-  font-weight: 600;
+  background: var(--vn-teal-fill);
+  color: #fff;                        /* 6.0:1 on --vn-teal-fill */
+  font-weight: 400;
   white-space: nowrap;
   transition: padding var(--vn-nav-t) var(--vn-nav-ease),
               box-shadow var(--vn-nav-t-fast) var(--vn-nav-ease),

@@ -58,9 +58,9 @@
   margin: 0 0 1.1rem;
   color: var(--vn-muted);
   font-family: var(--vn-font-mono);
-  font-size: 0.74rem;
+  font-size: 0.59rem;
   font-weight: 600;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 
@@ -114,9 +114,9 @@
   margin: 0 0 1rem;
   color: var(--vn-muted);
   font-family: var(--vn-font-mono);
-  font-size: 0.74rem;
+  font-size: 0.59rem;
   font-weight: 600;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   font-variant-numeric: tabular-nums;
 }
@@ -254,9 +254,9 @@
   padding-right: 1.8rem;
   color: var(--vn-muted);
   font-family: var(--vn-font-mono);
-  font-size: 0.72rem;
+  font-size: 0.58rem;
   font-weight: 600;
-  letter-spacing: 0.15em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   font-variant-numeric: tabular-nums;
 }
@@ -346,7 +346,7 @@
   text-align: right;
   color: var(--vn-muted);
   font-family: var(--vn-font-mono);
-  font-size: 0.74rem;
+  font-size: 0.59rem;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -378,7 +378,7 @@
 .vn-std-list span {
   color: var(--vn-teal);
   font-family: var(--vn-font-mono);
-  font-size: 0.76rem;
+  font-size: 0.61rem;
   font-weight: 600;
   letter-spacing: 0.12em;
 }

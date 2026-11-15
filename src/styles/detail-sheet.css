@@ -148,7 +148,7 @@
 /* the plate fills and lifts; rotating it would tilt the letter with it */
 .vn-form-step:hover .vn-form-step__letter {
   transform: translateY(-2px);
-  background: var(--vn-teal);
+  background: var(--vn-teal-fill);
   color: #fff;
 }
 
@@ -163,7 +163,7 @@
   margin: 0.15rem 0 0.8rem;
   color: var(--vn-muted);
   font-family: var(--vn-font-mono);
-  font-size: 0.72rem;
+  font-size: 0.58rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }

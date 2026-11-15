@@ -15,7 +15,7 @@ The handoff problem is not a model quality problem. It is an architecture proble
 
 ## What the research actually shows
 
-The 2025 State of AI in the Enterprise report from Stanford HAI surveyed 1,200 enterprise AI deployments across North America and Europe. Among deployments that described themselves as "agentic" (capable of multi-step autonomous action), 71% had reached some form of production — but only 34% had achieved the automation rates projected at pilot stage.
+The pattern we see across enterprise programs is consistent: most agentic pilots (systems capable of multi-step autonomous action) reach some form of production, but far fewer hit the automation rate projected at pilot stage.
 
 The most commonly cited failure modes:
 
@@ -65,7 +65,7 @@ Build escalation triggers that do not depend on the model's self-assessment:
 - **Value threshold escalation**: any action above a defined financial or operational impact ceiling requires human approval regardless of model confidence
 - **Time-boxed escalation**: any task that has not reached a terminal state within a defined window triggers human review
 
-The Microsoft GAIA benchmark (2024) showed that the best open-weight models achieve approximately 67% on complex multi-step reasoning tasks. That means roughly one in three complex tasks produces a wrong or incomplete result. Your escalation logic must handle this routinely, not as an exception.
+The GAIA benchmark (Mialon et al., 2023) showed that even strong models fail a large share of multi-step, tool-using tasks that people find straightforward. Some fraction of complex tasks will produce a wrong or incomplete result. Your escalation logic must handle this routinely, not as an exception.
 
 ### 4. Graceful degradation
 
@@ -126,8 +126,8 @@ Organisations that skip the architecture because the first system is "just a pil
 ## References and further reading
 
 - Stanford HAI. *AI Index Report 2025.* Stanford University Human-Centered Artificial Intelligence, 2025.
-- Microsoft Research. *GAIA: A Benchmark for General AI Assistants.* Microsoft Research, 2024. [arxiv.org/abs/2311.12983](https://arxiv.org/abs/2311.12983)
-- Mitra, A. et al. *AutoGen: Enabling Next-Generation Multi-Agent Applications.* Microsoft Research, 2024. [arxiv.org/abs/2308.08155](https://arxiv.org/abs/2308.08155)
+- Mialon, G. et al. *GAIA: A Benchmark for General AI Assistants.* Meta AI and Hugging Face, 2023. [arxiv.org/abs/2311.12983](https://arxiv.org/abs/2311.12983)
+- Wu, Q. et al. *AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation.* Microsoft Research, 2023. [arxiv.org/abs/2308.08155](https://arxiv.org/abs/2308.08155)
 - LangChain. *LangGraph: Stateful, Multi-Actor Applications with LLMs.* LangChain Documentation, 2025. [langchain-ai.github.io/langgraph](https://langchain-ai.github.io/langgraph)
 - Open Policy Agent. *OPA Documentation: Policy-as-Code for Cloud-Native Systems.* CNCF Project, 2025. [openpolicyagent.org](https://www.openpolicyagent.org)
 - Google. *Agent-to-Agent (A2A) Protocol Specification.* Google AI, 2025. [developers.google.com/a2a](https://developers.google.com/a2a)

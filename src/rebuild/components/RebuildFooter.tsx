@@ -9,9 +9,9 @@ const footerGroups: { title: string; links: FooterLink[] }[] = [
   {
     title: 'Practice',
     links: [
-      { label: 'SAP — Platform', href: '/sap' },
-      { label: 'AI — Cognition', href: '/ai' },
-      { label: 'CX — Human', href: '/cx' },
+      { label: 'SAP Practice', href: '/sap-practice' },
+      { label: 'SAP AI & Joule', href: '/sap-ai' },
+      { label: 'Agentic AI', href: '/agentic-ai' },
     ],
   },
   {

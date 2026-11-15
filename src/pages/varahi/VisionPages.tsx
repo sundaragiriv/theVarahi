@@ -1,10 +1,8 @@
 import React, { useState } from 'react';
-import { Helmet } from 'react-helmet-async';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import {
   ArrowRight,
   CheckCircle2,
-  FileText,
   Layers3,
   Network,
   Users,
@@ -17,6 +15,7 @@ import {
   owner,
   principal,
   methodSteps,
+  pillarDecisions,
   pillarOrder,
   pillars,
   PillarKey,
@@ -25,17 +24,25 @@ import {
   testimonials,
 } from '../../data/varahiVision';
 import AxisHero from '../../rebuild/components/AxisHero';
+import FormCards from '../../rebuild/components/FormCards';
+import HeroArt from '../../components/HeroArt';
+import ClientMarquee from '../../rebuild/components/ClientMarquee';
+import RecordScroll from '../../rebuild/components/RecordScroll';
+import ImpactModel from '../../rebuild/components/ImpactModel';
+import '../../styles/home-record.css';
 import OneTeam from '../../rebuild/components/OneTeam';
 import GapHero from '../../rebuild/components/GapHero';
 import DetailSheet from '../../rebuild/components/DetailSheet';
 import '../../styles/work-page.css';
 import '../../styles/about-page.css';
+import '../../styles/approach-page.css';
+import '../../styles/pillar-page.css';
+import Seo from '../../components/Seo';
+import { SITE_URL } from '../../lib/site';
 import FormHero from '../../rebuild/components/FormHero';
 import { allContent, caseStudies, insights } from '../../data/content.generated';
 import type { CaseStudy, Insight } from '../../data/content.generated';
 
-const SITE_URL = 'https://thevarahi.com';
-const pageTitle = (title: string) => `${title} | Varahi`;
 
 // Keyword-forward <title>s for the pillar pages (front-loaded search terms).
 const PILLAR_SEO_TITLE: Record<PillarKey, string> = {
@@ -44,36 +51,6 @@ const PILLAR_SEO_TITLE: Record<PillarKey, string> = {
   cx: 'SAP CX & Customer Experience Consulting',
 };
 
-
-const Seo: React.FC<{
-  title: string;
-  description: string;
-  path?: string;
-  type?: string;
-  image?: string;
-  jsonLd?: object | object[];
-}> = ({ title, description, path = '', type = 'website', image = '/og-image.png', jsonLd }) => {
-  const url = `${SITE_URL}${path}`;
-  const img = image.startsWith('http') ? image : `${SITE_URL}${image}`;
-  const fullTitle = pageTitle(title);
-  return (
-    <Helmet>
-      <title>{fullTitle}</title>
-      <meta name="description" content={description} />
-      <link rel="canonical" href={url} />
-      <meta property="og:type" content={type} />
-      <meta property="og:title" content={fullTitle} />
-      <meta property="og:description" content={description} />
-      <meta property="og:url" content={url} />
-      <meta property="og:image" content={img} />
-      <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content={fullTitle} />
-      <meta name="twitter:description" content={description} />
-      <meta name="twitter:image" content={img} />
-      {jsonLd && <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>}
-    </Helmet>
-  );
-};
 
 const ArrowLink: React.FC<{ to: string; children: React.ReactNode; variant?: 'primary' | 'quiet' }> = ({
   to,
@@ -135,24 +112,6 @@ const PillarCards: React.FC = () => (
   </div>
 );
 
-const Artifact: React.FC<{ title: string; rows: readonly string[]; tone?: PillarKey | 'neutral' }> = ({
-  title,
-  rows,
-  tone = 'neutral',
-}) => (
-  <div className={`vn-artifact vn-artifact--${tone}`}>
-    <div className="vn-artifact__head">
-      <FileText size={17} strokeWidth={1.8} />
-      <span>{title}</span>
-    </div>
-    <div className="vn-artifact__rows">
-      {rows.map((row) => (
-        <span key={row}>{row}</span>
-      ))}
-    </div>
-  </div>
-);
-
 /**
  * HOME — owns the promise, and nothing else.
  *
@@ -164,10 +123,11 @@ const Artifact: React.FC<{ title: string; rows: readonly string[]; tone?: Pillar
 
 /** Why you would leave this page — one reason each, none of them a summary. */
 const NEXT = [
-  { to: '/practice', n: '01', label: 'Practice', line: 'Why we exist in the gap the large firms leave open.' },
-  { to: '/approach', n: '02', label: 'Approach', line: 'The four steps, and what skipping each one costs you.' },
-  { to: '/our-thinking?view=work', n: '03', label: 'Work', line: 'Seven engagements. Named clients, measured numbers.' },
-  { to: '/about', n: '04', label: 'About', line: 'Who actually shows up when the work starts.' },
+  { to: '/solutions', n: '01', label: 'Solutions', line: 'Start from the problem you already have, not from a product name.' },
+  { to: '/sap-commerce-upgrade', n: '02', label: 'Commerce', line: 'Support ended in July. New builds stop at JDK 21 today.' },
+  { to: '/products', n: '03', label: 'Products', line: 'Twelve things you can buy, with dates and scope on them.' },
+  { to: '/our-thinking?view=work', n: '04', label: 'Workbench', line: 'Six engagements and ten arguments. Real clients, measured numbers.' },
+  { to: '/about', n: '05', label: 'About', line: 'Who actually shows up when the work starts.' },
 ];
 
 export const HomeVisionPage: React.FC = () => (
@@ -178,6 +138,8 @@ export const HomeVisionPage: React.FC = () => (
     />
 
     <AxisHero />
+
+    <FormCards />
 
     <section className="vn-section vn-section--paper vn-cred">
       <div className="vn-container">
@@ -191,13 +153,13 @@ export const HomeVisionPage: React.FC = () => (
           ))}
         </div>
         <p className="vn-cred__label">Enterprises we&rsquo;ve architected for</p>
-        <ul className="vn-cred__clients" aria-label="Enterprises architected for">
-          {marqueeClients.map((client) => (
-            <li key={client}>{client}</li>
-          ))}
-        </ul>
+        <ClientMarquee clients={marqueeClients} label="Enterprises architected for" />
       </div>
     </section>
+
+    <RecordScroll />
+
+    <ImpactModel />
 
     <section className="vn-section">
       <div className="vn-container">
@@ -219,40 +181,58 @@ export const HomeVisionPage: React.FC = () => (
   </>
 );
 
+/**
+ * PILLAR — one layer, opened on the decision rather than the inventory.
+ *
+ * The page used to run five lists of nouns in a row: signal chips, a "what you
+ * leave with" panel, an owns list, the deliverables again in full, and a proof
+ * list. Dense with inventory, thin on consequence — which is why the hero read
+ * as the same thing as the section under it.
+ *
+ * Now: the decisions a buyer is actually stuck on lead the page, each with a
+ * position and a link to where we argue it. Capability appears once, at the
+ * bottom, as reference. Proof is the real engagements for this layer, not a
+ * list of the kinds of proof we would show.
+ */
 export const PillarVisionPage: React.FC<{ pillarKey: PillarKey }> = ({ pillarKey }) => {
   const pillar = pillars[pillarKey];
+  const decisions = pillarDecisions[pillarKey];
+  const layerWork = caseStudies.filter((entry) => entry.pillar === pillarKey);
 
   return (
     <>
       <Seo title={PILLAR_SEO_TITLE[pillarKey]} description={pillar.headline} path={pillar.path} />
-      <section className={`vn-page-hero vn-page-hero--${pillarKey}`}>
-        <div className="vn-container vn-page-hero__grid">
-          <div>
-            <p className="vn-eyebrow">{pillar.layer}</p>
-            <h1>{pillar.label}</h1>
-            <p className="vn-page-hero__lede">{pillar.headline}</p>
-            <div className="vn-signal-row">
-              {pillar.signals.map((signal) => (
-                <span key={signal}>{signal}</span>
-              ))}
-            </div>
-          </div>
-          <Artifact title="What you leave with" rows={pillar.deliverables.slice(0, 6)} tone={pillarKey} />
+
+      <section className={`vn-layer-hero vn-layer-hero--${pillarKey}`}>
+        <div className="vn-container">
+          <p className="vn-eyebrow">{pillar.layer}</p>
+          <h1 className="vn-layer-hero__title">{pillar.label}</h1>
+          <p className="vn-layer-hero__lede">{pillar.promise}</p>
         </div>
       </section>
 
       <section className="vn-section">
-        <div className="vn-container vn-two-col">
-          <div>
-            <p className="vn-eyebrow">Why it matters</p>
-            <h2>{pillar.promise}</h2>
-          </div>
-          <div className="vn-check-list">
-            {pillar.owns.map((item) => (
-              <p key={item}>
-                <CheckCircle2 size={18} />
-                <span>{item}</span>
-              </p>
+        <div className="vn-container">
+          <p className="vn-eyebrow">What you are probably stuck on</p>
+          <h2 className="vn-dec__head">
+            Four decisions that set what the next three years cost you.
+          </h2>
+
+          <div className="vn-dec">
+            {decisions.map((d, i) => (
+              <article className="vn-dec__item" key={d.q}>
+                <span className="vn-dec__n">{String(i + 1).padStart(2, '0')}</span>
+                <div className="vn-dec__body">
+                  <h3>{d.q}</h3>
+                  <p>{d.stance}</p>
+                  {d.reads && (
+                    <Link className="vn-dec__read" to={`/our-thinking/insights/${d.reads}`}>
+                      Read the argument
+                      <ArrowRight size={15} strokeWidth={1.9} />
+                    </Link>
+                  )}
+                </div>
+              </article>
             ))}
           </div>
         </div>
@@ -260,32 +240,57 @@ export const PillarVisionPage: React.FC<{ pillarKey: PillarKey }> = ({ pillarKey
 
       <PillarSignature pillarKey={pillarKey} />
 
-      <section className="vn-section vn-section--paper">
-        <div className="vn-container">
-          <SectionIntro
-            eyebrow="Deliverables"
-            title="Concrete outputs, not vague activity."
-            text={`Every ${pillar.label} engagement leaves you with artifacts you can use, hand over, and defend at the audit committee — not a deck.`}
-          />
-          <div className="vn-deliverable-grid">
-            {pillar.deliverables.map((item) => (
-              <article key={item}>
-                <span />
-                <p>{item}</p>
-              </article>
-            ))}
+      {layerWork.length > 0 && (
+        <section className="vn-section">
+          <div className="vn-container">
+            <p className="vn-eyebrow">Where we have done this</p>
+            <div className="vn-tiles">
+              {layerWork.map((entry) => (
+                <Link className="vn-tile" to={`/our-thinking/work/${entry.slug}`} key={entry.slug}>
+                  <p className="vn-tile__top">
+                    <span>{entry.year}</span>
+                    <span>{entry.industry}</span>
+                  </p>
+                  <p className="vn-tile__client">{entry.client}</p>
+                  <h3>{entry.title}</h3>
+                  {entry.metrics[0] && (
+                    <p className="vn-tile__fig">
+                      <strong>{entry.metrics[0].value}</strong>
+                      <small>{entry.metrics[0].label}</small>
+                    </p>
+                  )}
+                </Link>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
-      <section className="vn-section">
-        <div className="vn-container vn-two-col">
-          <SectionIntro
-            eyebrow="Proof"
-            title={`How we prove ${pillar.label} work.`}
-            text="Every number we publish maps to a real engagement — the decision made, the system it touched, and the result once it reached production."
-          />
-          <Artifact title="What our proof shows" rows={pillar.proof} tone={pillarKey} />
+      {/* Capability, once, as reference — not as the argument. */}
+      <section className="vn-section vn-section--paper">
+        <div className="vn-container vn-ref">
+          <div>
+            <p className="vn-eyebrow">Reference</p>
+            <h2 className="vn-ref__head">What this layer covers, and what you leave with.</h2>
+          </div>
+          <div className="vn-ref__cols">
+            <div>
+              <p className="vn-ref__label">We own</p>
+              <ul>
+                {pillar.owns.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <p className="vn-ref__label">You leave with</p>
+              <ul>
+                {pillar.deliverables.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -486,28 +491,34 @@ export const HowWeWorkPage: React.FC = () => (
     />
     <FormHero />
 
+    {/* Nobody has ever hired a consultancy because of a four-letter acronym.
+        So the failure leads and the label follows: each step is introduced by
+        what goes wrong without it, in the client's language, and FORM becomes
+        the small print that names the shape. Same four steps, same content —
+        the risk line was simply buried three lines down in a tile. */}
     <section className="vn-section">
       <div className="vn-container">
-        <div className="vn-form-phases">
-          {methodSteps.map((step, index) => (
-            <article className="vn-form-phase" key={step.label}>
-              <div className="vn-form-phase__head">
-                <span className="vn-form-phase__letter" aria-hidden="true">{step.letter}</span>
-                <div className="vn-form-phase__title">
-                  <h3>{step.label}</h3>
-                  <small className="vn-method-card__meta">{step.meta}</small>
-                </div>
-                <span className="vn-form-phase__num">{String(index + 1).padStart(2, '0')}</span>
-              </div>
-              <p className="vn-form-phase__lede">{step.text}</p>
-              <div className="vn-form-phase__foot">
-                <p>
+        <p className="vn-eyebrow">Where programs stall</p>
+        <h2 className="vn-fail__head">
+          Four ways a transformation goes wrong. The method is just what we do about each one.
+        </h2>
+
+        <div className="vn-fail">
+          {methodSteps.map((step) => (
+            <article className="vn-fail__item" key={step.letter}>
+              <p className="vn-fail__tag">
+                <span className="vn-fail__letter" aria-hidden="true">{step.letter}</span>
+                <span>{step.label}</span>
+                <span className="vn-fail__meta">{step.meta}</span>
+              </p>
+
+              <h3 className="vn-fail__risk">{step.risk}</h3>
+
+              <div className="vn-fail__cols">
+                <p className="vn-fail__fix">{step.text}</p>
+                <p className="vn-fail__gets">
                   <span>You leave with</span>
                   {step.gets}
-                </p>
-                <p className="vn-form-phase__risk">
-                  <span>Skip it</span>
-                  {step.risk}
                 </p>
               </div>
             </article>
@@ -610,11 +621,12 @@ export const ProofPage: React.FC = () => {
     <>
       <Seo
         title="SAP, AI & CX Insights & Case Studies"
-        description="Seven enterprise engagements with named clients and measured numbers — autonomous fleets, industrial robotics, heavy machinery, regulated medical equipment — plus ten points of view from 23 years in SAP service."
+        description="Six enterprise engagements with real clients and measured numbers — autonomous fleets, industrial robotics, forest products, rail, regulated medical equipment — plus ten points of view from 23 years in SAP service."
         path="/our-thinking"
       />
 
       <section className="vn-section vn-work-head">
+        <HeroArt variant="bars" seed={51} />
         <div className="vn-container">
           <p className="vn-eyebrow">The record</p>
           <h1>Named clients. Measured numbers. Checkable.</h1>
@@ -851,7 +863,7 @@ export const ArticlePage: React.FC<{ kind: 'work' | 'insights' }> = ({ kind }) =
           </div>
           {isWork && study.role && (
             <p className="vn-article-hero__provenance">
-              Delivery led by {principal.name}, VP of SAP &amp; AI Consulting — <strong>{study.role}</strong>.
+              Delivered by {principal.name} as <strong>{study.role}</strong>.
             </p>
           )}
         </div>
@@ -1030,9 +1042,9 @@ const ContactPanel: React.FC<{
               Interest area
               <select name="interest" defaultValue="">
                 <option value="" disabled>Select one</option>
-                <option>SAP — Platform</option>
-                <option>AI — Cognition</option>
-                <option>CX — Human</option>
+                <option>SAP Practice — S/4HANA, Service, Commerce, BTP</option>
+                <option>SAP AI &amp; Joule</option>
+                <option>Agentic AI</option>
                 <option>Not sure yet</option>
               </select>
             </label>
@@ -1107,6 +1119,7 @@ export const AboutVisionPage: React.FC = () => (
     />
 
     <section className="vn-about__open">
+      <HeroArt variant="scatter" seed={52} />
       <div className="vn-container">
         <p className="vn-about__kicker">Who we are</p>
         <h1>Small on purpose.</h1>
@@ -1144,14 +1157,54 @@ export const AboutVisionPage: React.FC = () => (
           <p>
             The through-line has never changed: <strong>asset-intensive, engineered-equipment
             businesses where uptime and aftermarket service are the whole game.</strong> Autonomous
-            fleets, industrial robotics, heavy machinery, forest products, medical capital
-            equipment. The same hard problem, solved end to end.
+            fleets, industrial robotics, forest products, rail and building products, medical
+            capital equipment. The same hard problem, solved end to end.
           </p>
           <p>
             We stay deliberately small because the alternative is a pyramid, and a pyramid is how
             the person you met in the pitch stops being the person who answers the phone.
           </p>
         </div>
+      </div>
+    </section>
+
+    <section className="vn-about__origin">
+      <div className="vn-container">
+        <p className="vn-about__kicker">How we got the name</p>
+        <h2 className="vn-about__originHead">
+          One practice, two names, seventeen years.
+        </h2>
+
+        <ol className="vn-origin">
+          {[
+            {
+              when: 'Before 2009',
+              what: 'Independent consulting and subcontracting',
+              more: 'The delivery record starts here — not at a domain registration.',
+            },
+            {
+              when: '2009',
+              what: 'Incorporated as Focal IT',
+              more: 'Sixteen years of client work runs through it. Weyerhaeuser, Carestream, Carlisle, LB Foster, Yaskawa and the rest of the record below were delivered under this name.',
+            },
+            {
+              when: 'The CX years',
+              what: 'A customer-experience practice, deep in the SAP estate',
+              more: 'Service Cloud, FSM, CPQ — the journey and the platform, which is a pairing most firms still treat as two separate purchases.',
+            },
+            {
+              when: '2025',
+              what: 'Rebranded as Varahi Group',
+              more: 'Named for Varahi Devi. A CX-only name would have been a ceiling once AI became part of the same design problem. Zoox, Illumina and Sciens are the first engagements under it.',
+            },
+          ].map((row) => (
+            <li className="vn-origin__row" key={row.when}>
+              <span className="vn-origin__when">{row.when}</span>
+              <span className="vn-origin__what">{row.what}</span>
+              <span className="vn-origin__more">{row.more}</span>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
 
@@ -1245,7 +1298,7 @@ export const NotFoundVisionPage: React.FC = () => (
     <SimpleHero
       eyebrow="404"
       title="This page does not exist."
-      text="The page moved, but the practice didn't. Pick a layer to continue."
+      text="The page moved, but the practice didn't. Pick a practice to continue."
     />
     <section className="vn-section">
       <div className="vn-container">
@@ -1257,6 +1310,7 @@ export const NotFoundVisionPage: React.FC = () => (
 
 const SimpleHero: React.FC<{ eyebrow: string; title: string; text: string }> = ({ eyebrow, title, text }) => (
   <section className="vn-page-hero">
+    <HeroArt variant="rings" seed={53} />
     <div className="vn-container vn-simple-hero">
       <p className="vn-eyebrow">{eyebrow}</p>
       <h1>{title}</h1>
