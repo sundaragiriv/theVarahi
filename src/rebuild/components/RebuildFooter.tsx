@@ -27,7 +27,7 @@ const footerGroups: { title: string; links: FooterLink[] }[] = [
     title: 'Engage',
     links: [
       { label: 'Start a conversation', href: '/engage' },
-      { label: 'LinkedIn', href: 'https://www.linkedin.com/company/thevarahi-group', external: true },
+      { label: 'LinkedIn', href: 'https://www.linkedin.com/company/thevarahi', external: true },
       { label: 'YouTube', href: 'https://www.youtube.com/@architectZero-LMS', external: true },
     ],
   },

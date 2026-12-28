@@ -327,18 +327,18 @@ export const principal = {
   initials: 'VS',
   title: 'VP · SAP & AI Consulting',
   photo: '/logos/1772931170879.jpg',
-  bio: 'A strategic technology leader who has spent 23 years transforming enterprises at the seam where SAP, customer experience, and AI meet. Venkata pairs a VP’s command of the business case with a multi-application solution architect’s depth — S/4HANA, the SAP CX suite, BTP, and the integration fabric beneath them — and the conviction of a deeply integrated AI strategist who moves organizations past pilots into governed, production-grade intelligence. He owns both the strategy and the execution, having led programs for autonomous fleets, industrial robotics, forest products, and regulated medical equipment while reporting into C-level leadership. He holds a Post Graduate Diploma in AI and Machine Learning from Texas A&M University, and embeds it directly into SAP landscapes — predictive maintenance off machine telemetry, generative and agentic AI in service and CX, and AI-accelerated delivery on SAP Joule and SAP AI Core on BTP. Leader, architect, and strategist in one — the person enterprises call when SAP, AI, and CX all have to land at once.',
+  bio: 'A strategic technology leader who has spent 25 years transforming enterprises at the seam where SAP, customer experience, and AI meet. Venkata pairs a VP’s command of the business case with a multi-application solution architect’s depth — S/4HANA, the SAP CX suite, BTP, and the integration fabric beneath them — and the conviction of a deeply integrated AI strategist who moves organizations past pilots into governed, production-grade intelligence. He owns both the strategy and the execution, having led programs for autonomous fleets, industrial robotics, forest products, and regulated medical equipment while reporting into C-level leadership. He holds a Post Graduate Diploma in AI and Machine Learning from Texas A&M University, and embeds it directly into SAP landscapes — predictive maintenance off machine telemetry, generative and agentic AI in service and CX, and AI-accelerated delivery on SAP Joule and SAP AI Core on BTP. Leader, architect, and strategist in one — the person enterprises call when SAP, AI, and CX all have to land at once.',
 };
 
 /** Practice-capability markers — company voice, grounded in real delivery. */
 export const stats = [
-  { value: '23+', label: 'Years of SAP delivery' },
+  { value: '25+', label: 'Years of SAP delivery' },
   { value: '20+', label: 'Enterprise transformations' },
   { value: '12+', label: 'S/4 Service & FSM builds' },
   { value: '8+', label: 'Industries served' },
 ];
 
-/** Enterprises architected for across 23 years — as Focal IT until 2025,
+/** Enterprises architected for across 25 years — as Focal IT until 2025,
     as Varahi Group since. Every name here is a real engagement. */
 export const marqueeClients = [
   // Delivered under the Varahi name (2025-)

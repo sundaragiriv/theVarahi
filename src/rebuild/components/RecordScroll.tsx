@@ -87,7 +87,6 @@ const RecordScroll: React.FC = () => {
                   <PatternArt variant={e.art.variant} seed={e.art.seed} cell={10} interactive={false} />
                 </div>
                 <p className="vn-record__meta">
-                  <span>{e.study.year}</span>
                   <span>{e.study.industry}</span>
                 </p>
                 <h3 className="vn-record__client">{e.study.client}</h3>

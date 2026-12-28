@@ -81,7 +81,7 @@ const mobileGroups: { label: string; links: { label: string; href: string }[] }[
 ];
 
 const socialLinks = [
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/company/thevarahi-group', icon: Linkedin },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/company/thevarahi', icon: Linkedin },
   { label: 'YouTube', href: 'https://www.youtube.com/@architectZero-LMS', icon: Youtube },
 ];
 

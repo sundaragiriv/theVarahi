@@ -134,7 +134,7 @@ export const HomeVisionPage: React.FC = () => (
   <>
     <Seo
       title="SAP, AI & CX Consulting"
-      description="Varahi engineers SAP, AI, and customer experience as one design problem — S/4HANA, Service Cloud, Field Service Management, CPQ, BTP and applied AI. Principal-led, 23 years of SAP delivery."
+      description="Varahi engineers SAP, AI, and customer experience as one design problem — S/4HANA, Service Cloud, Field Service Management, CPQ, BTP and applied AI. Principal-led, 25 years of SAP delivery."
     />
 
     <AxisHero />
@@ -248,7 +248,6 @@ export const PillarVisionPage: React.FC<{ pillarKey: PillarKey }> = ({ pillarKey
               {layerWork.map((entry) => (
                 <Link className="vn-tile" to={`/our-thinking/work/${entry.slug}`} key={entry.slug}>
                   <p className="vn-tile__top">
-                    <span>{entry.year}</span>
                     <span>{entry.industry}</span>
                   </p>
                   <p className="vn-tile__client">{entry.client}</p>
@@ -582,7 +581,7 @@ const ContentCard: React.FC<{ entry: CaseStudy | Insight }> = ({ entry }) => {
       <div className="vn-thinking-card__foot">
         <span>
           {isWork
-            ? `${(entry as CaseStudy).industry} · ${(entry as CaseStudy).year}`
+            ? (entry as CaseStudy).industry
             : formatDate(entry.pubDate)}
         </span>
         <span>{entry.readingMinutes} min read</span>
@@ -621,7 +620,7 @@ export const ProofPage: React.FC = () => {
     <>
       <Seo
         title="SAP, AI & CX Insights & Case Studies"
-        description="Six enterprise engagements with real clients and measured numbers — autonomous fleets, industrial robotics, forest products, rail, regulated medical equipment — plus ten points of view from 23 years in SAP service."
+        description="Six enterprise engagements with real clients and measured numbers — autonomous fleets, industrial robotics, forest products, rail, regulated medical equipment — plus ten points of view from 25 years in SAP service."
         path="/our-thinking"
       />
 
@@ -683,7 +682,6 @@ export const ProofPage: React.FC = () => {
 
               <div className="vn-story__copy">
                 <p className="vn-story__meta">
-                  <span>{lead.year}</span>
                   <span>{lead.industry}</span>
                   <span>{pillars[lead.pillar].label}</span>
                 </p>
@@ -717,7 +715,6 @@ export const ProofPage: React.FC = () => {
               {rest.map((entry) => (
                 <Link className="vn-tile" to={`/our-thinking/work/${entry.slug}`} key={entry.slug}>
                   <p className="vn-tile__top">
-                    <span>{entry.year}</span>
                     <span>{entry.industry}</span>
                   </p>
                   <p className="vn-tile__client">{entry.client}</p>
@@ -807,7 +804,7 @@ export const ArticlePage: React.FC<{ kind: 'work' | 'insights' }> = ({ kind }) =
     description: entry.description,
     url: articleUrl,
     mainEntityOfPage: articleUrl,
-    datePublished: entry.pubDate,
+    ...(isWork ? {} : { datePublished: entry.pubDate }),
     author: { '@type': 'Person', name: 'Venkata R. Sundaragiri', jobTitle: 'VP, SAP & AI Consulting' },
     publisher: {
       '@type': 'Organization',
@@ -852,7 +849,6 @@ export const ArticlePage: React.FC<{ kind: 'work' | 'insights' }> = ({ kind }) =
               <>
                 <span><small>Client</small>{study.client}</span>
                 <span><small>Industry</small>{study.industry}</span>
-                <span><small>Year</small>{study.year}</span>
               </>
             ) : (
               <>
@@ -1147,18 +1143,19 @@ export const AboutVisionPage: React.FC = () => (
 
     <section className="vn-about__story">
       <div className="vn-container vn-about__storyGrid">
-        <h2>Twenty-three years, one kind of problem.</h2>
+        <h2>Twenty-five years, one kind of problem.</h2>
         <div className="vn-about__prose">
           <p>
             Varahi is the name today for an enterprise SAP practice that has run independently since
-            2009, on a delivery record reaching back twenty-three years — from the first CRM
+            2009, on a delivery record reaching back twenty-five years — from the first CRM
             rollouts to today&rsquo;s S/4HANA and applied-AI estates.
           </p>
           <p>
             The through-line has never changed: <strong>asset-intensive, engineered-equipment
             businesses where uptime and aftermarket service are the whole game.</strong> Autonomous
             fleets, industrial robotics, forest products, rail and building products, medical
-            capital equipment. The same hard problem, solved end to end.
+            capital equipment. The same hard problem, solved end to end. The record includes Zoox,
+            Illumina, Sciens, Yaskawa, Weyerhaeuser and Carestream.
           </p>
           <p>
             We stay deliberately small because the alternative is a pyramid, and a pyramid is how
@@ -1195,7 +1192,7 @@ export const AboutVisionPage: React.FC = () => (
             {
               when: '2025',
               what: 'Rebranded as Varahi Group',
-              more: 'Named for Varahi Devi. A CX-only name would have been a ceiling once AI became part of the same design problem. Zoox, Illumina and Sciens are the first engagements under it.',
+              more: 'Named for Varahi Devi. A CX-only name would have been a ceiling once AI became part of the same design problem.',
             },
           ].map((row) => (
             <li className="vn-origin__row" key={row.when}>

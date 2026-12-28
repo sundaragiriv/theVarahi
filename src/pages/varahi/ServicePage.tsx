@@ -186,7 +186,6 @@ const ServicePage: React.FC = () => {
               {serviceWork.map((entry) => (
                 <Link className="vn-tile" to={`/our-thinking/work/${entry.slug}`} key={entry.slug}>
                   <p className="vn-tile__top">
-                    <span>{entry.year}</span>
                     <span>{entry.industry}</span>
                   </p>
                   <p className="vn-tile__client">{entry.client}</p>
