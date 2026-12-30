@@ -130,7 +130,7 @@ Organisations that skip the architecture because the first system is "just a pil
 - Wu, Q. et al. *AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation.* Microsoft Research, 2023. [arxiv.org/abs/2308.08155](https://arxiv.org/abs/2308.08155)
 - LangChain. *LangGraph: Stateful, Multi-Actor Applications with LLMs.* LangChain Documentation, 2025. [langchain-ai.github.io/langgraph](https://langchain-ai.github.io/langgraph)
 - Open Policy Agent. *OPA Documentation: Policy-as-Code for Cloud-Native Systems.* CNCF Project, 2025. [openpolicyagent.org](https://www.openpolicyagent.org)
-- Google. *Agent-to-Agent (A2A) Protocol Specification.* Google AI, 2025. [developers.google.com/a2a](https://developers.google.com/a2a)
+- Google. *Agent-to-Agent (A2A) Protocol Specification.* Google AI, 2025. [github.com/a2aproject/A2A](https://github.com/a2aproject/A2A)
 - SAP SE. *Principal Propagation in SAP BTP.* SAP Help Portal, 2025. [help.sap.com](https://help.sap.com)
 - Anthropic. *Designing Trustworthy AI Systems.* Anthropic Research, 2025. [anthropic.com](https://www.anthropic.com)
 - McKinsey Global Institute. *The State of AI in 2025.* McKinsey & Company, 2025.
